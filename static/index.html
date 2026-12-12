@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movie Theater · Sprint 1</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="eyebrow">MOVIE THEATER TICKET SELLING SYSTEM <span>·</span> SPRINT 1</div>
+        <h1>Find your next screening.</h1>
+        <p>Browse movies, compare showtimes, and check the seats before you go.</p>
+        <div class="scope">Read-only preview · Seat selection and payment arrive in Sprint 2</div>
+      </header>
+
+      <div class="content">
+        <section class="panel" aria-labelledby="movies-title">
+          <div class="panel-heading"><span class="step">01</span><h2 id="movies-title">Now showing</h2></div>
+          <p class="hint">Only movies with future screenings appear here.</p>
+          <div id="movies" class="movie-list" aria-live="polite">Loading movies…</div>
+        </section>
+
+        <section class="panel" aria-labelledby="screenings-title">
+          <div class="panel-heading"><span class="step">02</span><h2 id="screenings-title">Showtimes</h2></div>
+          <p class="hint">Choose a movie to see its upcoming screenings.</p>
+          <div id="screenings" class="screening-list" aria-live="polite">Select a movie.</div>
+        </section>
+
+        <section class="panel seat-panel" aria-labelledby="seats-title">
+          <div class="panel-heading"><span class="step">03</span><h2 id="seats-title">Seat map</h2></div>
+          <p id="seat-context" class="hint">Choose a screening to inspect its auditorium.</p>
+          <div class="legend" aria-label="Seat status legend">
+            <span><i class="swatch free"></i>Free</span>
+            <span><i class="swatch held"></i>Held</span>
+            <span><i class="swatch taken"></i>Taken</span>
+          </div>
+          <div id="seat-map" class="seat-map" aria-live="polite">Select a screening.</div>
+        </section>
+      </div>
+
+      <footer>Sprint 1 working increment · US1 + US2 + US3</footer>
+    </main>
+  </body>
+</html>

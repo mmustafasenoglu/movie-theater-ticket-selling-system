@@ -1,0 +1,59 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0b1018;
+  color: #e9edf4;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; }
+.shell { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+.hero { padding: 74px 0 54px; border-bottom: 1px solid #293343; }
+.eyebrow { color: #efa875; font-size: 12px; font-weight: 800; letter-spacing: .18em; }
+.eyebrow span { color: #68788d; padding: 0 8px; }
+h1 { font-size: clamp(42px, 6vw, 76px); letter-spacing: -.055em; line-height: 1.02; margin: 22px 0 16px; }
+.hero p { color: #a5b1c2; font-size: 18px; margin: 0; }
+.scope { display: inline-block; margin-top: 24px; padding: 10px 14px; color: #c4cfdc; background: #1a2534; border: 1px solid #334255; border-radius: 10px; font-size: 13px; }
+.content { display: grid; grid-template-columns: 1fr 1.15fr 1.3fr; gap: 18px; padding: 28px 0 58px; align-items: start; }
+.panel { min-height: 420px; background: #131b27; border: 1px solid #2c3748; border-radius: 18px; padding: 22px; box-shadow: 0 18px 36px rgba(0,0,0,.12); }
+.panel-heading { display: flex; align-items: center; gap: 11px; }
+.step { color: #ec9e64; background: #32261f; border: 1px solid #63432f; border-radius: 7px; padding: 6px 7px; font-size: 11px; font-weight: 800; }
+h2 { margin: 0; font-size: 21px; letter-spacing: -.025em; }
+.hint { color: #93a0b1; font-size: 13px; line-height: 1.55; min-height: 42px; margin: 12px 0 18px; }
+.movie-list, .screening-list { display: grid; gap: 10px; }
+.choice { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 18px; text-align: left; cursor: pointer; color: #e9edf4; background: #1b2635; border: 1px solid #344357; border-radius: 12px; transition: background .15s, border-color .15s, transform .15s; }
+.choice:hover { background: #243247; transform: translateY(-1px); }
+.choice.selected { background: #2a302f; border-color: #e9a06e; box-shadow: inset 3px 0 #e9a06e; }
+.choice strong { font-size: 15px; line-height: 1.35; }
+.choice small { color: #aab7c7; font-size: 12px; line-height: 1.4; }
+.price { color: #eeb48a; font-size: 12px; font-weight: 700; margin-top: 3px; }
+.message { color: #aebaca; font-size: 14px; line-height: 1.5; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 21px; color: #aebaca; font-size: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 14px; height: 14px; display: inline-block; border-radius: 4px; }
+.swatch.free { background: #334960; border: 1px solid #6a8bae; }
+.swatch.held { background: #725332; border: 1px solid #d5a268; }
+.swatch.taken { background: #4b3544; border: 1px solid #ba789c; }
+.seat-map { overflow-x: auto; }
+.screen { text-align: center; border-bottom: 3px solid #6c8299; border-radius: 50%; color: #aab7c7; padding: 7px 0 15px; margin: 0 10px 28px; font-size: 10px; font-weight: 800; letter-spacing: .25em; }
+.seat-row { display: flex; justify-content: center; align-items: center; gap: 7px; margin: 8px 0; }
+.row-label { width: 20px; color: #aab7c7; font-size: 12px; font-weight: 800; }
+.seat { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 31px; width: 31px; height: 31px; border-radius: 8px 8px 5px 5px; font-size: 12px; font-weight: 700; }
+.seat.free { background: #334960; border: 1px solid #6a8bae; color: #eaf1f9; }
+.seat.held { background: #725332; border: 1px solid #d5a268; color: #fff0dd; }
+.seat.taken { background: #4b3544; border: 1px solid #ba789c; color: #f6ddec; }
+.read-only-note { margin: 24px 0 0; color: #93a0b1; font-size: 12px; text-align: center; }
+footer { border-top: 1px solid #293343; padding: 22px 0 30px; color: #718196; font-size: 12px; }
+
+@media (max-width: 1200px) {
+  .content { grid-template-columns: 1fr 1fr; }
+  .seat-panel { grid-column: 1 / -1; }
+  .panel { min-height: 0; }
+}
+@media (max-width: 620px) {
+  .shell { padding: 0 16px; }
+  .hero { padding: 48px 0 38px; }
+  .content { grid-template-columns: 1fr; }
+  .seat-panel { grid-column: auto; }
+}

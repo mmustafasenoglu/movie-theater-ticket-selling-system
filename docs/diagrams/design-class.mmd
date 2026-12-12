@@ -1,0 +1,74 @@
+classDiagram
+    direction TB
+
+    class Customer {
+        -int customerId
+        -String fullName
+        -String email
+        +getBookings() Booking[]
+    }
+    class Movie {
+        -int movieId
+        -String title
+        -int durationMinutes
+        -String ageRating
+        +hasFutureScreening(now) bool
+    }
+    class Cinema {
+        -int cinemaId
+        -String name
+        -String address
+        +getAuditoriums() Auditorium[]
+    }
+    class Auditorium {
+        -int auditoriumId
+        -String hallName
+        +getSeats() Seat[]
+    }
+    class Seat {
+        -int seatId
+        -String rowLabel
+        -int seatNumber
+        +getLabel() String
+    }
+    class Screening {
+        -int screeningId
+        -DateTime startDateTime
+        -Decimal baseTicketPrice
+        +isFuture(now) bool
+        +getSeatAvailability() SeatStatus[]
+    }
+    class Booking {
+        -int bookingId
+        -DateTime createdAt
+        -DateTime expiresAt
+        -BookingStatus status
+        +isExpired(now) bool
+        +confirm() void
+        +expire() void
+    }
+    class Ticket {
+        -int ticketId
+        -Decimal price
+        -TicketStatus status
+        +issue() void
+        +release() void
+    }
+    class Payment {
+        -int paymentId
+        -Decimal amount
+        -String method
+        -PaymentStatus status
+        -DateTime processedAt
+        +recordResult(success) void
+    }
+
+    Customer "1" --> "0..*" Booking : places
+    Cinema "1" --> "1..*" Auditorium : contains
+    Auditorium "1" --> "1..*" Seat : contains
+    Movie "1" --> "0..*" Screening : presented in
+    Auditorium "1" --> "0..*" Screening : hosts
+    Screening "1" --> "0..*" Booking : selected by
+    Booking "1" --> "1..*" Ticket : includes
+    Seat "1" --> "0..*" Ticket : assigned to
+    Booking "1" --> "0..*" Payment : attempts

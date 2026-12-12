@@ -1,0 +1,10 @@
+sequenceDiagram
+    autonumber
+    actor Customer
+    participant System as Movie Theater Ticket Selling System
+    Customer->>System: selectScreening(screeningId)
+    alt Screening exists
+        System-->>Customer: showSeatMap(row, number, status)
+    else Screening does not exist
+        System-->>Customer: showScreeningNotFound()
+    end

@@ -1,0 +1,10 @@
+sequenceDiagram
+    autonumber
+    actor Customer
+    participant System as Movie Theater Ticket Selling System
+    Customer->>System: openMovieCatalog()
+    alt Movies with future screenings exist
+        System-->>Customer: showMovies(title, durationMinutes, ageRating)
+    else No upcoming movies
+        System-->>Customer: showEmptyMovieList()
+    end

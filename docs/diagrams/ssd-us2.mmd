@@ -1,0 +1,12 @@
+sequenceDiagram
+    autonumber
+    actor Customer
+    participant System as Movie Theater Ticket Selling System
+    Customer->>System: selectMovie(movieId)
+    alt Movie exists and has future screenings
+        System-->>Customer: showScreenings(dateTime, cinema, hall, basePrice)
+    else Movie exists but has no future screenings
+        System-->>Customer: showNoUpcomingScreenings()
+    else Movie does not exist
+        System-->>Customer: showMovieNotFound()
+    end
