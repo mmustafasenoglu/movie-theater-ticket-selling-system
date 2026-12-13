@@ -39,11 +39,12 @@ The SQLite schema keeps the earlier domain relationships: Cinema → Auditorium 
 - [Sprint 1 submission report source](docs/assignment3_sprint1.md)
 - [Supplementary SSDs and design class diagram](docs/diagrams/README.md)
 - [Demo screenshot showing free, held, and taken seats](docs/demo/sprint1-seat-statuses.png)
+- [Current Trello board screenshot with completed Sprint 1 cards](docs/demo/sprint1-board-complete.png)
 - [Submission PDF](output/pdf/assignment3_sprint1.pdf)
 
 The Assignment #3 Agile option requires the working increment, sprint review, and retrospective. The diagrams are included as supplementary material from the team's notes. The report records the 13 December Trello completion and the remaining course submission step.
 
-GitHub repository: <https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system> (private; collaborators need an invitation).
+Public GitHub repository: <https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system>.
 
 ## Verify
 

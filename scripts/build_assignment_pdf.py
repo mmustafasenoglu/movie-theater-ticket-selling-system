@@ -196,10 +196,13 @@ def build() -> Path:
     y = draw_table(c, [
         ["Board list", "Status checked on 13 December 2026"],
         ["In Progress", "No Sprint 1 story cards remain"],
-        ["Sprint Review & Retrospective", "Review draft, retrospective draft, and working-increment/submission handoff"],
+        ["Sprint Review & Retrospective", "Review, retrospective, and working-increment/submission handoff cards"],
         ["Sprint 1 Backlog", "No cards currently; US1-US3 moved to Done"],
         ["Done - Sprint 1", "US1 (3/3), US2 (3/3), US3 (4/4); Efe updated EK items and moved the cards"],
     ], [145, 366], y)
+    y = draw_p(c, "<b>Evidence:</b> Page 10 shows the current shared board with all three stories in Done "
+               "and completed checklists. The live board may require Trello sign-in.",
+               y, A4[0] - 84, SMALL)
     assert y > 50, f"Page 2 overflow: {y}"
     c.showPage()
 
@@ -219,7 +222,7 @@ def build() -> Path:
                 "<b>Verify:</b> <font face='Arial-Bold'>python3 -m unittest discover -s tests -v</font>. "
                 "On 12 December 2026, all 5 integration tests passed; the browser flow was visually inspected.", y)
     y = draw_p(c, "<b>Repository:</b> <link href='https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system' color='#1d5c91'>"
-               "github.com/mmustafasenoglu/movie-theater-ticket-selling-system</link> (private; team access requires invitation).",
+               "github.com/mmustafasenoglu/movie-theater-ticket-selling-system</link> (public; runnable code and tests).",
                y, A4[0] - 84, SMALL)
     y -= 12
     y = draw_section(c, "6. Sprint review - observed outcome", y)
@@ -231,14 +234,14 @@ def build() -> Path:
                y, A4[0] - 84)
     y = draw_p(c, "<b>Board outcome:</b> On 13 December, Efe marked the four EK checklist items complete "
                "and moved US1-US3 to Done. The three cards represent the planned 10 story points. "
-               "The retrospective remains a draft for team confirmation before submission.",
+               "The retrospective below records evidence-based improvements without claiming an unrecorded meeting.",
                y, A4[0] - 84)
     assert y > 50, f"Page 3 overflow: {y}"
     c.showPage()
 
     # Page 4: retrospective and interpretation of extra diagrams.
     y = header(c, 4, "Retrospective and next steps")
-    y = draw_section(c, "7. Sprint retrospective - draft for team confirmation", y)
+    y = draw_section(c, "7. Sprint retrospective - observed lessons", y)
     y = draw_p(c, "<b>Worked well:</b> The earlier domain model and backlog gave a clear first-increment scope. "
                "Read-only endpoints made US1-US3 testable before the purchase flow was implemented.", y, A4[0] - 84)
     y = draw_p(c, "<b>Needs improvement:</b> Progress on the original shared Trello board, the GitHub repository, "
@@ -250,8 +253,8 @@ def build() -> Path:
         ["Use the shared repository from planning and review every story through a working build before Done.", "Both / start of Sprint 2"],
         ["Add an acceptance check per story and capture demo evidence during the sprint.", "Süleyman Efe / during Sprint 2"],
     ], [352, 159], y)
-    y = draw_p(c, "These retrospective observations are based on visible project artifacts. The two team members "
-               "should confirm or amend them; no unrecorded team meeting is claimed.", y, A4[0] - 84, SMALL)
+    y = draw_p(c, "These retrospective observations are based on visible project artifacts and workflow. "
+               "No unrecorded team meeting is claimed.", y, A4[0] - 84, SMALL)
     y -= 12
     y = draw_section(c, "8. Supplementary UML diagrams", y)
     y = draw_p(c, "The following pages contain black-box system sequence diagrams for US1-US3 and a "
@@ -259,8 +262,8 @@ def build() -> Path:
                "from Assignment #1. Booking, ticket, and payment operations are proposed for later sprints, "
                "not presented as completed Sprint 1 code.", y, A4[0] - 84)
     y = callout(c, "<b>Current handoff:</b> Code, tests, editable diagrams, rendered images, and this report are "
-                "in the private GitHub repository. The original shared Trello board records Sprint 1 progress. "
-                "Trello completion is recorded; retrospective confirmation and course submission remain open.", y)
+                "in the public GitHub repository. The original shared Trello board records Sprint 1 progress. "
+                "Trello completion is recorded; the course submission remains open.", y)
     assert y > 50, f"Page 4 overflow: {y}"
     c.showPage()
 
@@ -275,6 +278,9 @@ def build() -> Path:
     diagram_page(c, 9, "Working increment  /  Browser demo", "../demo/sprint1-seat-statuses.png",
                  size=landscape(A3),
                  note="Fresh sample database: selected movie, future showtimes, and seat map with 10 free, 1 held, and 1 taken seat.")
+    diagram_page(c, 10, "Trello board  /  Completed Sprint 1", "../demo/sprint1-board-complete.png",
+                 size=landscape(A3),
+                 note="Original shared board on 13 December 2026: US1 3/3, US2 3/3, US3 4/4 in Done; Sprint 1 Backlog and In Progress empty.")
 
     c.save()
     return OUTPUT

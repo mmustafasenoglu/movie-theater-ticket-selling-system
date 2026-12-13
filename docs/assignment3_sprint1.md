@@ -44,7 +44,7 @@ The table records the **planned assignments from Assignment #2**, not a claim ab
 
 Original shared board used in the earlier submission: <https://trello.com/b/7FKvxjna/movie-theater-ticket-selling-system-sprint-board>
 
-As checked on 13 December 2026, US1–US3 are all in **Done - Sprint 1** on the original board. Their Tasks checklists show US1 **3/3**, US2 **3/3**, and US3 **4/4** completed. Trello's activity log records Efe Kazan checking the four EK items and moving all three cards from In Progress to Done at about 13:50 (Europe/Istanbul). The **Sprint Review & Retrospective** list contains a factual review draft, a retrospective draft, and the working-increment/submission handoff with the private GitHub link. These board actions record task completion; they do not establish who authored each code file.
+As checked on 13 December 2026, US1–US3 are all in **Done - Sprint 1** on the original board. Their Tasks checklists show US1 **3/3**, US2 **3/3**, and US3 **4/4** completed. Trello's activity log records Efe Kazan checking the four EK items and moving all three cards from In Progress to Done at about 13:50 (Europe/Istanbul). The **Sprint Review & Retrospective** list contains review, retrospective, and submission cards. These board actions record task completion; they do not establish who authored each code file. The [current board screenshot](demo/sprint1-board-complete.png) shows the completed cards and checklists.
 
 ## 5. Working increment and evidence
 
@@ -55,17 +55,17 @@ The local web app contains:
 - Movie, screening, and seat-map screens, with sample data and visible free/held/taken states.
 - A `README.md` with run and test commands.
 
-Start the app with `python3 app.py` and open <http://127.0.0.1:8000>. Run `python3 -m unittest discover -s tests -v` for the integration checks. On 12 December 2026, **5 of 5 tests passed**. The movie-to-screening-to-seat-map flow was also inspected in a browser. The saved [demo screenshot](demo/sprint1-seat-statuses.png) shows the selected movie, its future showtimes, and free, held, and taken seats. It was captured with a fresh sample database so the temporary hold was still active. The code and artifacts are in the [private GitHub repository](https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system), published on 13 December 2026. Trello completion was recorded on 13 December; the course submission remains open.
+Start the app with `python3 app.py` and open <http://127.0.0.1:8000>. Run `python3 -m unittest discover -s tests -v` for the integration checks. On 12 December 2026, **5 of 5 tests passed**. The movie-to-screening-to-seat-map flow was also inspected in a browser. The saved [demo screenshot](demo/sprint1-seat-statuses.png) shows the selected movie, its future showtimes, and free, held, and taken seats. It was captured with a fresh sample database so the temporary hold was still active. The code and artifacts are in the [public GitHub repository](https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system), published on 13 December 2026. Trello completion was recorded on 13 December; the course submission remains open.
 
-## 6. Sprint review - factual draft
+## 6. Sprint review - observed outcome
 
 **Planned:** US1 (2 SP), US2 (3 SP), and US3 (5 SP), with an integrated read-only browsing increment.
 
 **Observed in the local increment:** The movie list excludes films without future screenings; selecting a movie shows future screening times, cinema, hall, and base price; selecting a screening displays its auditorium's seats and the three required statuses. Five integration tests passed and the browser flow rendered as expected.
 
-**Board outcome:** Efe marked the four EK checklist items complete and moved US1–US3 to Done on 13 December 2026. All 10 planned story points are represented by those three completed cards. The retrospective text below remains a draft for the team to confirm before submission.
+**Board outcome:** Efe marked the four EK checklist items complete and moved US1–US3 to Done on 13 December 2026. All 10 planned story points are represented by those three completed cards. The retrospective below records lessons visible in the project artifacts and workflow.
 
-## 7. Sprint retrospective - draft for team confirmation
+## 7. Sprint retrospective - observed lessons
 
 **What worked:** The earlier domain model and backlog gave a clear scope for the first increment. Read-only endpoints let the team validate US1-US3 before implementing purchase flows.
 
@@ -77,7 +77,7 @@ Start the app with `python3 app.py` and open <http://127.0.0.1:8000>. Run `pytho
 2. Use the shared repository from sprint planning onward and review each story through a working build before moving it to Done (both team members, at the start of Sprint 2).
 3. Add a short acceptance check for each new story and record demo evidence during the sprint rather than only near submission (Süleyman Efe, during Sprint 2).
 
-The team should confirm or adjust these retrospective observations before submission. They are based on the current artifacts and workflow, not on an unrecorded team meeting.
+These retrospective observations are based on the project artifacts and workflow. No unrecorded team meeting is claimed.
 
 ## 8. Supplementary diagrams
 
