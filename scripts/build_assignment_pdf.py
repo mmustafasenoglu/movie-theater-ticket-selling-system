@@ -195,10 +195,10 @@ def build() -> Path:
                "Movie Theater Ticket Selling System - Sprint Board</link>", y, A4[0] - 84)
     y = draw_table(c, [
         ["Board list", "Status checked on 13 December 2026"],
-        ["In Progress", "US1, US2, US3"],
+        ["In Progress", "No Sprint 1 story cards remain"],
         ["Sprint Review & Retrospective", "Review draft, retrospective draft, and working-increment/submission handoff"],
-        ["Sprint 1 Backlog", "No cards currently; US1-US3 moved to In Progress"],
-        ["Done - Sprint 1", "No cards yet; Efe's acceptance is pending"],
+        ["Sprint 1 Backlog", "No cards currently; US1-US3 moved to Done"],
+        ["Done - Sprint 1", "US1 (3/3), US2 (3/3), US3 (4/4); Efe updated EK items and moved the cards"],
     ], [145, 366], y)
     assert y > 50, f"Page 2 overflow: {y}"
     c.showPage()
@@ -229,8 +229,9 @@ def build() -> Path:
                "seat map showing free, held, and taken seats. The expired sample hold returns to free. "
                "Five integration tests passed, and the movie-to-seat-map flow rendered in a browser.",
                y, A4[0] - 84)
-    y = draw_p(c, "<b>Open before final sign-off:</b> Süleyman Efe's acceptance review and the final Trello Done "
-               "transition. The board therefore reports stories as In Progress.",
+    y = draw_p(c, "<b>Board outcome:</b> On 13 December, Efe marked the four EK checklist items complete "
+               "and moved US1-US3 to Done. The three cards represent the planned 10 story points. "
+               "The retrospective remains a draft for team confirmation before submission.",
                y, A4[0] - 84)
     assert y > 50, f"Page 3 overflow: {y}"
     c.showPage()
@@ -259,7 +260,7 @@ def build() -> Path:
                "not presented as completed Sprint 1 code.", y, A4[0] - 84)
     y = callout(c, "<b>Current handoff:</b> Code, tests, editable diagrams, rendered images, and this report are "
                 "in the private GitHub repository. The original shared Trello board records Sprint 1 progress. "
-                "Final team sign-off and the course submission remain open.", y)
+                "Trello completion is recorded; retrospective confirmation and course submission remain open.", y)
     assert y > 50, f"Page 4 overflow: {y}"
     c.showPage()
 

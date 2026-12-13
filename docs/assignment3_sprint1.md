@@ -38,13 +38,13 @@ The planning baseline was 24 November to 7 December 2026, two weeks, with **10 s
 | US3-T3 | Build the seat-map grid | Süleyman Efe |
 | US3-T4 | Verify held/taken seats are displayed as unavailable | Süleyman Efe |
 
-The table records the **planned assignments from Assignment #2**, not a claim about who authored each current file. Actual contribution and final sign-off should be confirmed by the team.
+The table records the **planned assignments from Assignment #2**, not a claim about who authored each current file. Actual code contribution should be confirmed by the team.
 
 ## 4. Trello tracking
 
 Original shared board used in the earlier submission: <https://trello.com/b/7FKvxjna/movie-theater-ticket-selling-system-sprint-board>
 
-As checked on 13 December 2026, US1–US3 are in **In Progress** on the original board. Their six MM data/API items in the existing Tasks checklists are checked; Efe's UI/acceptance items remain open for his review. The **Sprint Review & Retrospective** list contains a factual review draft, a retrospective draft, and the working-increment/submission handoff with the private GitHub link. **Done - Sprint 1** remains empty until final acceptance.
+As checked on 13 December 2026, US1–US3 are all in **Done - Sprint 1** on the original board. Their Tasks checklists show US1 **3/3**, US2 **3/3**, and US3 **4/4** completed. Trello's activity log records Efe Kazan checking the four EK items and moving all three cards from In Progress to Done at about 13:50 (Europe/Istanbul). The **Sprint Review & Retrospective** list contains a factual review draft, a retrospective draft, and the working-increment/submission handoff with the private GitHub link. These board actions record task completion; they do not establish who authored each code file.
 
 ## 5. Working increment and evidence
 
@@ -55,7 +55,7 @@ The local web app contains:
 - Movie, screening, and seat-map screens, with sample data and visible free/held/taken states.
 - A `README.md` with run and test commands.
 
-Start the app with `python3 app.py` and open <http://127.0.0.1:8000>. Run `python3 -m unittest discover -s tests -v` for the integration checks. On 12 December 2026, **5 of 5 tests passed**. The movie-to-screening-to-seat-map flow was also inspected in a browser. The saved [demo screenshot](demo/sprint1-seat-statuses.png) shows the selected movie, its future showtimes, and free, held, and taken seats. It was captured with a fresh sample database so the temporary hold was still active. The code and artifacts are in the [private GitHub repository](https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system), published on 13 December 2026. Final team review is still pending.
+Start the app with `python3 app.py` and open <http://127.0.0.1:8000>. Run `python3 -m unittest discover -s tests -v` for the integration checks. On 12 December 2026, **5 of 5 tests passed**. The movie-to-screening-to-seat-map flow was also inspected in a browser. The saved [demo screenshot](demo/sprint1-seat-statuses.png) shows the selected movie, its future showtimes, and free, held, and taken seats. It was captured with a fresh sample database so the temporary hold was still active. The code and artifacts are in the [private GitHub repository](https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system), published on 13 December 2026. Trello completion was recorded on 13 December; the course submission remains open.
 
 ## 6. Sprint review - factual draft
 
@@ -63,7 +63,7 @@ Start the app with `python3 app.py` and open <http://127.0.0.1:8000>. Run `pytho
 
 **Observed in the local increment:** The movie list excludes films without future screenings; selecting a movie shows future screening times, cinema, hall, and base price; selecting a screening displays its auditorium's seats and the three required statuses. Five integration tests passed and the browser flow rendered as expected.
 
-**Still open before final sign-off:** Süleyman Efe's acceptance review and the final Trello Done transition. The current board therefore reports the stories as In Progress rather than claiming completion.
+**Board outcome:** Efe marked the four EK checklist items complete and moved US1–US3 to Done on 13 December 2026. All 10 planned story points are represented by those three completed cards. The retrospective text below remains a draft for the team to confirm before submission.
 
 ## 7. Sprint retrospective - draft for team confirmation
 

@@ -41,7 +41,7 @@ The SQLite schema keeps the earlier domain relationships: Cinema → Auditorium 
 - [Demo screenshot showing free, held, and taken seats](docs/demo/sprint1-seat-statuses.png)
 - [Submission PDF](output/pdf/assignment3_sprint1.pdf)
 
-The Assignment #3 Agile option requires the working increment, sprint review, and retrospective. The diagrams are included as supplementary material from the team's notes. The report records current evidence and identifies final team sign-off that has not yet occurred.
+The Assignment #3 Agile option requires the working increment, sprint review, and retrospective. The diagrams are included as supplementary material from the team's notes. The report records the 13 December Trello completion and the remaining course submission step.
 
 GitHub repository: <https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system> (private; collaborators need an invitation).
 
@@ -61,4 +61,4 @@ The PDF can be rebuilt with `pip install reportlab pillow` followed by `python3 
 - It assigns the movie list, screening list, seat map, and user-facing checks to Süleyman Efe Kazan.
 - [Original shared sprint board](https://trello.com/b/7FKvxjna/movie-theater-ticket-selling-system-sprint-board)
 
-The code in this repository is a starter increment for team review. The planned ownership above does not assert who authored the current files. The original shared Trello board tracks Sprint 1 Backlog, In Progress, Done, and Sprint Review & Retrospective; cards move to Done after team verification.
+The code in this repository is the Sprint 1 working increment. The planned ownership above does not assert who authored the current files. On 13 December 2026, Efe checked the four EK items and moved US1–US3 to Done on the original shared Trello board; all three story checklists are complete.
