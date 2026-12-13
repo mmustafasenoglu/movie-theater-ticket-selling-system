@@ -41,7 +41,9 @@ The SQLite schema keeps the earlier domain relationships: Cinema → Auditorium 
 - [Demo screenshot showing free, held, and taken seats](docs/demo/sprint1-seat-statuses.png)
 - [Submission PDF](output/pdf/assignment3_sprint1.pdf)
 
-The Assignment #3 Agile option requires the working increment, sprint review, and retrospective. The diagrams are included as supplementary material from the team's notes. The report records current evidence and explicitly identifies team sign-off and GitHub linking that have not yet occurred.
+The Assignment #3 Agile option requires the working increment, sprint review, and retrospective. The diagrams are included as supplementary material from the team's notes. The report records current evidence and identifies final team sign-off that has not yet occurred.
+
+GitHub repository: <https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system> (private; collaborators need an invitation).
 
 ## Verify
 

@@ -150,7 +150,7 @@ def build() -> Path:
     c.drawString(42, y - 6, "Sprint #1 - Working Increment")
     y -= 32
     y = draw_p(c, "<b>Team:</b> Muhammet Mustafa Şenoğlu (231805041) and Süleyman Efe Kazan (231805054)<br/>"
-                 "<b>Prepared:</b> 12 December 2026  |  <b>Due:</b> 15 December 2026, 23:59 (Europe/Istanbul)",
+                 "<b>Updated:</b> 13 December 2026  |  <b>Due:</b> 15 December 2026, 23:59 (Europe/Istanbul)",
                y, A4[0] - 84, SMALL)
     y = callout(c, "This report continues the previously submitted domain model and Agile project plan. "
                 "It addresses Option B of Assignment #3. SSDs and a design class diagram are supplied as supplementary artifacts.", y)
@@ -193,10 +193,10 @@ def build() -> Path:
     y = draw_p(c, "<b>Live board:</b> <link href='https://trello.com/b/i35V1kEw/movie-theater-ticket-selling-system-sprint-board' color='#1d5c91'>"
                "Movie Theater Ticket Selling System - Sprint Board</link>", y, A4[0] - 84)
     y = draw_table(c, [
-        ["Board list", "Status checked on 12 December 2026"],
+        ["Board list", "Status checked on 13 December 2026"],
         ["In Progress", "US1, US2, US3"],
-        ["Review / Testing", "Sprint 1 working increment and demo"],
-        ["Sprint 1 - To Do", "Assignment #3 submission package"],
+        ["Review / Testing", "Working increment/demo and Assignment #3 submission package"],
+        ["Sprint 1 - To Do", "No Sprint 1 delivery cards currently"],
         ["Done - Sprint 1", "No cards yet; final team acceptance is pending"],
     ], [145, 366], y)
     assert y > 50, f"Page 2 overflow: {y}"
@@ -217,6 +217,10 @@ def build() -> Path:
     y = callout(c, "<b>Run:</b> <font face='Arial-Bold'>python3 app.py</font> and open http://127.0.0.1:8000. "
                 "<b>Verify:</b> <font face='Arial-Bold'>python3 -m unittest discover -s tests -v</font>. "
                 "On 12 December 2026, all 5 integration tests passed; the browser flow was visually inspected.", y)
+    y = draw_p(c, "<b>Repository:</b> <link href='https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system' color='#1d5c91'>"
+               "github.com/mmustafasenoglu/movie-theater-ticket-selling-system</link> (private; team access requires invitation).",
+               y, A4[0] - 84, SMALL)
+    y -= 12
     y = draw_section(c, "6. Sprint review - observed outcome", y)
     y = draw_p(c, "<b>Planned:</b> US1 (2 SP), US2 (3 SP), and US3 (5 SP) as one integrated browsing increment.",
                y, A4[0] - 84)
@@ -224,8 +228,8 @@ def build() -> Path:
                "seat map showing free, held, and taken seats. The expired sample hold returns to free. "
                "Five integration tests passed, and the movie-to-seat-map flow rendered in a browser.",
                y, A4[0] - 84)
-    y = draw_p(c, "<b>Open before final sign-off:</b> Süleyman Efe's acceptance review, "
-               "GitHub push, and the final Trello Done transition. The board therefore reports stories as In Progress.",
+    y = draw_p(c, "<b>Open before final sign-off:</b> Süleyman Efe's acceptance review and the final Trello Done "
+               "transition. The board therefore reports stories as In Progress.",
                y, A4[0] - 84)
     assert y > 50, f"Page 3 overflow: {y}"
     c.showPage()
@@ -241,7 +245,7 @@ def build() -> Path:
     y = draw_table(c, [
         ["Action for Sprint 2", "Owner / timing"],
         ["Use one canonical Technical Tasks checklist and keep criteria synchronized with the plan.", "Muhammet Mustafa / planning"],
-        ["Connect the shared repository and review every story through a working build before Done.", "Both / start of Sprint 2"],
+        ["Use the shared repository from planning and review every story through a working build before Done.", "Both / start of Sprint 2"],
         ["Add an acceptance check per story and capture demo evidence during the sprint.", "Süleyman Efe / during Sprint 2"],
     ], [352, 159], y)
     y = draw_p(c, "These retrospective observations are based on visible project artifacts. The two team members "
@@ -252,8 +256,8 @@ def build() -> Path:
                "from Assignment #1. Booking, ticket, and payment operations are proposed for later sprints, "
                "not presented as completed Sprint 1 code.", y, A4[0] - 84)
     y = callout(c, "<b>Current handoff:</b> Code, tests, editable diagrams, rendered images, Trello board, "
-                "and this report are prepared. GitHub authentication and a repository remote are still required "
-                "to publish the code. Final team sign-off remains an explicit open item.", y)
+                "and this report are in the private GitHub repository. Final team sign-off and the course submission "
+                "remain explicit open items.", y)
     assert y > 50, f"Page 4 overflow: {y}"
     c.showPage()
 
