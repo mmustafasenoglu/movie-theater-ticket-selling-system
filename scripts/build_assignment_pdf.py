@@ -189,15 +189,16 @@ def build() -> Path:
     ], [65, 339, 107], y, font_size=7.8, padding=5)
     y = draw_p(c, "The owner column reproduces the submitted Sprint 1 plan. It does not assert who authored the current files.",
                y, A4[0] - 84, SMALL)
+    y -= 12
     y = draw_section(c, "4. Trello tracking", y)
-    y = draw_p(c, "<b>Live board:</b> <link href='https://trello.com/b/i35V1kEw/movie-theater-ticket-selling-system-sprint-board' color='#1d5c91'>"
+    y = draw_p(c, "<b>Original shared board:</b> <link href='https://trello.com/b/7FKvxjna/movie-theater-ticket-selling-system-sprint-board' color='#1d5c91'>"
                "Movie Theater Ticket Selling System - Sprint Board</link>", y, A4[0] - 84)
     y = draw_table(c, [
         ["Board list", "Status checked on 13 December 2026"],
         ["In Progress", "US1, US2, US3"],
-        ["Review / Testing", "Working increment/demo and Assignment #3 submission package"],
-        ["Sprint 1 - To Do", "No Sprint 1 delivery cards currently"],
-        ["Done - Sprint 1", "No cards yet; final team acceptance is pending"],
+        ["Sprint Review & Retrospective", "Review draft, retrospective draft, and working-increment/submission handoff"],
+        ["Sprint 1 Backlog", "No cards currently; US1-US3 moved to In Progress"],
+        ["Done - Sprint 1", "No cards yet; Efe's acceptance is pending"],
     ], [145, 366], y)
     assert y > 50, f"Page 2 overflow: {y}"
     c.showPage()
@@ -239,25 +240,26 @@ def build() -> Path:
     y = draw_section(c, "7. Sprint retrospective - draft for team confirmation", y)
     y = draw_p(c, "<b>Worked well:</b> The earlier domain model and backlog gave a clear first-increment scope. "
                "Read-only endpoints made US1-US3 testable before the purchase flow was implemented.", y, A4[0] - 84)
-    y = draw_p(c, "<b>Needs improvement:</b> The Trello board contained duplicate legacy checklist items and "
-               "generic acceptance text. The local repository was not connected to GitHub early enough for shared review.",
+    y = draw_p(c, "<b>Needs improvement:</b> Progress on the original shared Trello board, the GitHub repository, "
+               "and demo evidence were recorded late, leaving less time for team review.",
                y, A4[0] - 84)
     y = draw_table(c, [
         ["Action for Sprint 2", "Owner / timing"],
-        ["Use one canonical Technical Tasks checklist and keep criteria synchronized with the plan.", "Muhammet Mustafa / planning"],
+        ["Record technical progress on the original board during the sprint; align criteria with the plan.", "Muhammet Mustafa / Sprint 2"],
         ["Use the shared repository from planning and review every story through a working build before Done.", "Both / start of Sprint 2"],
         ["Add an acceptance check per story and capture demo evidence during the sprint.", "Süleyman Efe / during Sprint 2"],
     ], [352, 159], y)
     y = draw_p(c, "These retrospective observations are based on visible project artifacts. The two team members "
                "should confirm or amend them; no unrecorded team meeting is claimed.", y, A4[0] - 84, SMALL)
+    y -= 12
     y = draw_section(c, "8. Supplementary UML diagrams", y)
     y = draw_p(c, "The following pages contain black-box system sequence diagrams for US1-US3 and a "
                "full-project design class diagram. The latter preserves the nine domain classes and multiplicities "
                "from Assignment #1. Booking, ticket, and payment operations are proposed for later sprints, "
                "not presented as completed Sprint 1 code.", y, A4[0] - 84)
-    y = callout(c, "<b>Current handoff:</b> Code, tests, editable diagrams, rendered images, Trello board, "
-                "and this report are in the private GitHub repository. Final team sign-off and the course submission "
-                "remain explicit open items.", y)
+    y = callout(c, "<b>Current handoff:</b> Code, tests, editable diagrams, rendered images, and this report are "
+                "in the private GitHub repository. The original shared Trello board records Sprint 1 progress. "
+                "Final team sign-off and the course submission remain open.", y)
     assert y > 50, f"Page 4 overflow: {y}"
     c.showPage()
 

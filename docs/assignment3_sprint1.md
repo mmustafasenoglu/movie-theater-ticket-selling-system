@@ -42,9 +42,9 @@ The table records the **planned assignments from Assignment #2**, not a claim ab
 
 ## 4. Trello tracking
 
-Board: <https://trello.com/b/i35V1kEw/movie-theater-ticket-selling-system-sprint-board>
+Original shared board used in the earlier submission: <https://trello.com/b/7FKvxjna/movie-theater-ticket-selling-system-sprint-board>
 
-As checked on 13 December 2026, US1-US3 are in **In Progress**; the working increment and submission package are in **Review / Testing**. The six data/API tasks in the canonical Technical Tasks checklists are checked. Frontend/user-verification tasks remain open for Süleyman Efe's review. The board includes Sprint Review and Sprint Retrospective cards. Cards will move to Done only after final acceptance and evidence are recorded.
+As checked on 13 December 2026, US1–US3 are in **In Progress** on the original board. Their six MM data/API items in the existing Tasks checklists are checked; Efe's UI/acceptance items remain open for his review. The **Sprint Review & Retrospective** list contains a factual review draft, a retrospective draft, and the working-increment/submission handoff with the private GitHub link. **Done - Sprint 1** remains empty until final acceptance.
 
 ## 5. Working increment and evidence
 
@@ -69,11 +69,11 @@ Start the app with `python3 app.py` and open <http://127.0.0.1:8000>. Run `pytho
 
 **What worked:** The earlier domain model and backlog gave a clear scope for the first increment. Read-only endpoints let the team validate US1-US3 before implementing purchase flows.
 
-**What needs improvement:** Some Trello checklists had duplicate legacy tasks, and the earlier card descriptions used more generic acceptance criteria than the submitted Agile plan. The local repository was not connected to GitHub early enough, delaying shared review.
+**What needs improvement:** Progress on the original shared Trello board, the GitHub repository, and demo evidence were recorded late, leaving less time for team review.
 
 **Actions for Sprint 2:**
 
-1. Use one canonical Technical Tasks checklist per story and keep acceptance criteria synchronized with the submitted plan (Muhammet Mustafa, before Sprint 2 planning).
+1. Record technical progress on the original shared board during the sprint and keep acceptance criteria aligned with the submitted plan (Muhammet Mustafa, during Sprint 2).
 2. Use the shared repository from sprint planning onward and review each story through a working build before moving it to Done (both team members, at the start of Sprint 2).
 3. Add a short acceptance check for each new story and record demo evidence during the sprint rather than only near submission (Süleyman Efe, during Sprint 2).
 

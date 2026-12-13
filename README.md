@@ -59,6 +59,6 @@ The PDF can be rebuilt with `pip install reportlab pillow` followed by `python3 
 
 - The submitted Sprint 1 plan assigns domain data and read-only API endpoints to Muhammet Mustafa Şenoğlu.
 - It assigns the movie list, screening list, seat map, and user-facing checks to Süleyman Efe Kazan.
-- [Sprint board](https://trello.com/b/i35V1kEw/movie-theater-ticket-selling-system-sprint-board)
+- [Original shared sprint board](https://trello.com/b/7FKvxjna/movie-theater-ticket-selling-system-sprint-board)
 
-The code in this repository is a starter increment for team review. The planned ownership above does not assert who authored the current files. Trello cards should move through To Do, In Progress, Review/Testing, and Done according to actual team verification.
+The code in this repository is a starter increment for team review. The planned ownership above does not assert who authored the current files. The original shared Trello board tracks Sprint 1 Backlog, In Progress, Done, and Sprint Review & Retrospective; cards move to Done after team verification.
