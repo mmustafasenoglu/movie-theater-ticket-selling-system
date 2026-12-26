@@ -9,12 +9,14 @@ Each SSD treats the whole movie theater system as a **black box**. The messages 
 - [US1 - View movie list](ssd-us1.png) ([editable source](ssd-us1.mmd))
 - [US2 - View future screenings](ssd-us2.png) ([editable source](ssd-us2.mmd))
 - [US3 - View seat map](ssd-us3.png) ([editable source](ssd-us3.mmd))
+- [US4 - Select and hold seats](ssd-us4.png) ([editable source](ssd-us4.mmd)) — Sprint 2
+- [US5 - Create a booking](ssd-us5.png) ([editable source](ssd-us5.mmd)) — Sprint 2
 
 ## Design class diagram
 
-- [Full-project design class diagram](design-class.png) ([editable source](design-class.mmd))
+- [Design class diagram of the Sprint 1 + Sprint 2 increment](design-class.png) ([editable source](design-class.mmd))
 
-The design class diagram refines the nine classes and multiplicities from Assignment #1. Its operations are proposed design behavior for the full project. Only catalog, showtime, and seat-map reads are implemented in Sprint 1; booking, payment, and ticket state changes are future-sprint behavior.
+The design class diagram refines the nine classes and multiplicities from Assignment #1. Its operations are proposed design behavior for the full project. Sprint 1 implemented catalog, showtime and seat-map reads. Sprint 2 implemented seat holds and booking creation through `BookingController.createBooking`. Payment and `Booking.confirm()/expire()` are Sprint 3 behavior.
 
 Business constraints carried from the domain model:
 

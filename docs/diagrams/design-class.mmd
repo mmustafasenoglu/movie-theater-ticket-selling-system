@@ -1,10 +1,21 @@
 classDiagram
     direction TB
 
+    class BookingController {
+        <<controller>>
+        -int holdMinutes = 10
+        -int maxSeatsPerBooking = 6
+        +listMovies(now) Movie[]
+        +listScreenings(movieId, now) Screening[]
+        +getSeatMap(screeningId, now) SeatStatus[]
+        +createBooking(screeningId, seatIds, fullName, email) Booking
+        +getBooking(bookingId) Booking
+    }
     class Customer {
         -int customerId
         -String fullName
         -String email
+        +findOrCreate(fullName, email)$ Customer
         +getBookings() Booking[]
     }
     class Movie {
@@ -24,6 +35,7 @@ classDiagram
         -int auditoriumId
         -String hallName
         +getSeats() Seat[]
+        +containsSeat(seatId) bool
     }
     class Seat {
         -int seatId
@@ -36,13 +48,16 @@ classDiagram
         -DateTime startDateTime
         -Decimal baseTicketPrice
         +isFuture(now) bool
-        +getSeatAvailability() SeatStatus[]
+        +getSeatAvailability(now) SeatStatus[]
+        +isSeatFree(seatId, now) bool
     }
     class Booking {
         -int bookingId
         -DateTime createdAt
         -DateTime expiresAt
         -BookingStatus status
+        +addTicket(seat, price) Ticket
+        +getTotalPrice() Decimal
         +isExpired(now) bool
         +confirm() void
         +expire() void
@@ -51,6 +66,7 @@ classDiagram
         -int ticketId
         -Decimal price
         -TicketStatus status
+        +isActive(now) bool
         +issue() void
         +release() void
     }
@@ -63,6 +79,9 @@ classDiagram
         +recordResult(success) void
     }
 
+    BookingController ..> Screening : checks seats
+    BookingController ..> Customer : finds or creates
+    BookingController ..> Booking : creates
     Customer "1" --> "0..*" Booking : places
     Cinema "1" --> "1..*" Auditorium : contains
     Auditorium "1" --> "1..*" Seat : contains

@@ -1,6 +1,26 @@
-# Movie Theater Ticket Selling System — Sprint 1
+# Movie Theater Ticket Selling System — Sprint 2
 
-This is the read-only Sprint 1 increment for the two-person CSE305 Agile project. It follows the previously submitted domain model and Agile project plan.
+Two-person CSE305 Agile project. Sprint 1 delivered read-only browsing (US1–US3, 10 SP). Sprint 2 adds seat selection with 10-minute holds (US4, 8 SP) and booking creation (US5, 5 SP). Payment (US6) and booking expiry status (US7) are planned for Sprint 3.
+
+## Sprint 2 API
+
+| Endpoint | Result |
+| --- | --- |
+| `POST /bookings` | Body `{screeningId, seatIds, fullName, email}`. Holds 1–6 free seats for 10 minutes in one Pending booking (201). 409 if a seat was held or sold meanwhile (BR2), 422 for no seat / seats from another hall (BR1, BR3) / invalid input / past screening, 404 for an unknown screening |
+| `GET /bookings/{id}` | Booking summary with customer, screening, tickets and total price |
+
+The seat check and the insert run in one write transaction behind a lock, so two customers cannot hold the same seat. An expired hold no longer blocks its seat.
+
+## Assignment #4 artifacts
+
+- [Sprint 2 submission PDF](output/pdf/assignment4_sprint2.pdf) — rebuild with `python3 scripts/burndown.py && python3 scripts/build_assignment4_pdf.py` (needs `pip install reportlab pillow matplotlib`)
+- [Sprint 2 burndown data](docs/sprint2/burndown.csv) — add one row per sprint day from the Trello board
+- [SSDs for US1–US5 and the design class diagram](docs/diagrams/README.md)
+- [Seat selection demo](docs/demo/sprint2-seat-selection.png), [booking created demo](docs/demo/sprint2-booking-created.png), [board on 26 Dec](docs/demo/sprint2-board-in-progress.png)
+
+---
+
+## Sprint 1 (Assignment #3)
 
 ## Sprint goal and scope
 
@@ -52,7 +72,7 @@ Public GitHub repository: <https://github.com/mmustafasenoglu/movie-theater-tick
 python3 -m unittest discover -s tests -v
 ```
 
-The integration tests cover the three Sprint 1 acceptance criteria, the expired sample hold, separate auditoriums, unknown IDs, and the served web page.
+`tests/test_sprint1.py` covers the Sprint 1 acceptance criteria; `tests/test_sprint2.py` covers US4 and US5 (holds, BR1–BR3, expiry, a concurrent race for one seat, invalid input). 18 tests in total.
 
 The PDF can be rebuilt with `pip install reportlab pillow` followed by `python3 scripts/build_assignment_pdf.py` on macOS. The report content is also available in `docs/assignment3_sprint1.md`; the diagrams are editable Mermaid files in `docs/diagrams/`.
 
