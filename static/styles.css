@@ -35,6 +35,7 @@ h2 { margin: 0; font-size: 21px; letter-spacing: -.025em; }
 .swatch.free { background: #334960; border: 1px solid #6a8bae; }
 .swatch.held { background: #725332; border: 1px solid #d5a268; }
 .swatch.taken { background: #4b3544; border: 1px solid #ba789c; }
+.swatch.selected { background: #e9a06e; border: 1px solid #ffd2ae; }
 .seat-map { overflow-x: auto; }
 .screen { text-align: center; border-bottom: 3px solid #6c8299; border-radius: 50%; color: #aab7c7; padding: 7px 0 15px; margin: 0 10px 28px; font-size: 10px; font-weight: 800; letter-spacing: .25em; }
 .seat-row { display: flex; justify-content: center; align-items: center; gap: 7px; margin: 8px 0; }
@@ -43,7 +44,22 @@ h2 { margin: 0; font-size: 21px; letter-spacing: -.025em; }
 .seat.free { background: #334960; border: 1px solid #6a8bae; color: #eaf1f9; }
 .seat.held { background: #725332; border: 1px solid #d5a268; color: #fff0dd; }
 .seat.taken { background: #4b3544; border: 1px solid #ba789c; color: #f6ddec; }
-.read-only-note { margin: 24px 0 0; color: #93a0b1; font-size: 12px; text-align: center; }
+button.seat { font: inherit; font-size: 12px; font-weight: 700; padding: 0; cursor: pointer; }
+button.seat.free:hover { background: #42607d; }
+button.seat.selected { background: #e9a06e; border: 1px solid #ffd2ae; color: #23160c; }
+.booking-form { display: grid; gap: 12px; margin-top: 22px; padding-top: 20px; border-top: 1px solid #2c3748; }
+.booking-form label { display: grid; gap: 6px; color: #aab7c7; font-size: 12px; font-weight: 700; }
+.booking-form input { font: inherit; font-size: 14px; color: #e9edf4; background: #1b2635; border: 1px solid #344357; border-radius: 10px; padding: 10px 12px; }
+.booking-form input:focus { outline: 2px solid #e9a06e; outline-offset: 1px; }
+.selection-summary { margin: 0; color: #e9edf4; font-size: 14px; }
+.form-error { margin: 0; min-height: 18px; color: #f19b9b; font-size: 13px; }
+.primary { cursor: pointer; padding: 12px 16px; border: 0; border-radius: 10px; background: #e9a06e; color: #23160c; font-weight: 800; }
+.primary:disabled { cursor: not-allowed; opacity: .45; }
+.booking-result { margin-top: 22px; padding: 18px; border: 1px solid #63432f; border-radius: 12px; background: #2a2420; }
+.booking-result h3 { margin: 0 0 10px; font-size: 16px; }
+.booking-result p { margin: 6px 0; color: #d9c8b8; font-size: 13px; line-height: 1.5; }
+.booking-result strong { color: #ffd2ae; }
+.seat-note { margin: 24px 0 0; color: #93a0b1; font-size: 12px; text-align: center; }
 footer { border-top: 1px solid #293343; padding: 22px 0 30px; color: #718196; font-size: 12px; }
 
 @media (max-width: 1200px) {

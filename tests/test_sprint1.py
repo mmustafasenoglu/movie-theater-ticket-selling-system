@@ -51,7 +51,6 @@ class SprintOneApiTests(unittest.TestCase):
     def test_us3_seats_are_from_selected_hall_with_three_availability_states(self):
         seat_map = self.get_json("/screenings/1/seats")
         self.assertEqual(seat_map["auditorium"], "Hall 1")
-        self.assertTrue(seat_map["readOnly"])
         self.assertEqual(len(seat_map["seats"]), 12)
         seats = {(seat["row"], seat["number"]): seat["status"] for seat in seat_map["seats"]}
         self.assertEqual(seats[("A", 1)], "free")

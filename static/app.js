@@ -66,6 +66,8 @@ async function selectMovie(movie) {
   showMessage(screeningContainer, "Loading showtimes…");
   showMessage(seatContainer, "Select a screening.");
   seatContext.textContent = "Choose a screening to inspect its auditorium.";
+  bookingForm.hidden = true;
+  bookingResult.hidden = true;
   try {
     const { screenings } = await getJson(`/movies/${movie.movieId}/screenings`);
     if (!screenings.length) {
@@ -95,10 +97,46 @@ async function selectMovie(movie) {
   }
 }
 
-async function selectScreening(screening) {
+const bookingForm = document.querySelector("#booking-form");
+const bookButton = document.querySelector("#book-button");
+const bookingError = document.querySelector("#booking-error");
+const selectionSummary = document.querySelector("#selection-summary");
+const bookingResult = document.querySelector("#booking-result");
+
+let currentScreening = null;
+let selectedSeats = new Map();
+
+function updateSelection() {
+  const labels = [...selectedSeats.values()].map((seat) => `${seat.row}${seat.number}`);
+  if (!labels.length) {
+    selectionSummary.textContent = "No seats selected. Tap free seats to choose them.";
+  } else {
+    const total = labels.length * currentScreening.baseTicketPrice;
+    selectionSummary.textContent = `Selected: ${labels.join(", ")} · Total ${formatPrice(total)}`;
+  }
+  bookButton.disabled = labels.length === 0;
+}
+
+function toggleSeat(seat, tile) {
+  if (selectedSeats.has(seat.seatId)) {
+    selectedSeats.delete(seat.seatId);
+    tile.classList.remove("selected");
+  } else {
+    selectedSeats.set(seat.seatId, seat);
+    tile.classList.add("selected");
+  }
+  tile.setAttribute("aria-pressed", String(selectedSeats.has(seat.seatId)));
+  bookingError.textContent = "";
+  updateSelection();
+}
+
+async function selectScreening(screening, keepResult = false) {
   document.querySelectorAll(".screening-choice").forEach((button) => {
     button.classList.toggle("selected", Number(button.dataset.screeningId) === screening.screeningId);
   });
+  currentScreening = screening;
+  selectedSeats = new Map();
+  if (!keepResult) bookingResult.hidden = true;
   showMessage(seatContainer, "Loading seats…");
   try {
     const data = await getJson(`/screenings/${screening.screeningId}/seats`);
@@ -121,22 +159,94 @@ async function selectScreening(screening) {
       rowLabel.textContent = label;
       row.append(rowLabel);
       for (const seat of seats) {
-        const tile = document.createElement("span");
+        const description = `Row ${seat.row}, seat ${seat.number}: ${seat.status}`;
+        let tile;
+        if (seat.status === "free") {
+          tile = document.createElement("button");
+          tile.type = "button";
+          tile.setAttribute("aria-pressed", "false");
+          tile.addEventListener("click", () => toggleSeat(seat, tile));
+        } else {
+          tile = document.createElement("span");
+        }
         tile.className = `seat ${seat.status}`;
         tile.textContent = seat.number;
-        tile.setAttribute("aria-label", `Row ${seat.row}, seat ${seat.number}: ${seat.status}`);
-        tile.title = `Row ${seat.row}, seat ${seat.number}: ${seat.status}`;
+        tile.setAttribute("aria-label", description);
+        tile.title = description;
         row.append(tile);
       }
       seatContainer.append(row);
     }
     const note = document.createElement("p");
-    note.className = "read-only-note";
-    note.textContent = "Availability preview only. Booking opens in Sprint 2.";
+    note.className = "seat-note";
+    note.textContent = `Selected seats are held for ${data.holdMinutes} minutes after you book.`;
     seatContainer.append(note);
+    bookingForm.hidden = false;
+    bookingError.textContent = "";
+    updateSelection();
   } catch (error) {
+    bookingForm.hidden = true;
     showMessage(seatContainer, error.message);
   }
+}
+
+function showBooking(booking) {
+  bookingResult.replaceChildren();
+  const title = document.createElement("h3");
+  title.textContent = `Booking #${booking.bookingId} · ${booking.status}`;
+  const seats = booking.tickets.map((ticket) => `${ticket.row}${ticket.number}`).join(", ");
+  const lines = [
+    `${booking.screening.movie} · ${booking.screening.cinema} · ${booking.screening.auditorium}`,
+    `${formatDate(booking.screening.startDateTime)}`,
+    `Seats ${seats} · Total ${formatPrice(booking.totalPrice)}`,
+    `Held for ${booking.customer.fullName} until ${new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }).format(new Date(booking.expiresAt))}. Payment arrives in Sprint 3.`,
+  ];
+  bookingResult.append(title, ...lines.map((text) => {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    return paragraph;
+  }));
+  bookingResult.hidden = false;
+}
+
+bookingForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  bookingError.textContent = "";
+  const fullName = bookingForm.fullName.value.trim();
+  const email = bookingForm.email.value.trim();
+  if (!selectedSeats.size) { bookingError.textContent = "Select at least one seat."; return; }
+  if (!fullName) { bookingError.textContent = "Enter your full name."; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { bookingError.textContent = "Enter a valid e-mail address."; return; }
+  bookButton.disabled = true;
+  try {
+    const response = await fetch("/bookings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        screeningId: currentScreening.screeningId,
+        seatIds: [...selectedSeats.keys()],
+        fullName,
+        email,
+      }),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      bookingError.textContent = data.error || "The booking could not be created.";
+      if (response.status === 409) await selectScreening(currentScreening);
+      bookingError.textContent = data.error || "The booking could not be created.";
+      return;
+    }
+    showBooking(data);
+    await selectScreening(currentScreening, true);
+  } catch (error) {
+    bookingError.textContent = "Network error. Please try again.";
+  } finally {
+    updateSelection();
+  }
+});
+
+for (const input of [bookingForm.fullName, bookingForm.email]) {
+  input.addEventListener("input", () => { bookingError.textContent = ""; });
 }
 
 loadMovies();
