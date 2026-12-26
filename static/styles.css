@@ -45,7 +45,7 @@ h2 { margin: 0; font-size: 21px; letter-spacing: -.025em; }
 .seat.held { background: #725332; border: 1px solid #d5a268; color: #fff0dd; }
 .seat.taken { background: #4b3544; border: 1px solid #ba789c; color: #f6ddec; }
 button.seat { font: inherit; font-size: 12px; font-weight: 700; padding: 0; cursor: pointer; }
-button.seat.free:hover { background: #42607d; }
+button.seat.free:not(.selected):hover { background: #42607d; }
 button.seat.selected { background: #e9a06e; border: 1px solid #ffd2ae; color: #23160c; }
 .booking-form { display: grid; gap: 12px; margin-top: 22px; padding-top: 20px; border-top: 1px solid #2c3748; }
 .booking-form label { display: grid; gap: 6px; color: #aab7c7; font-size: 12px; font-weight: 700; }
