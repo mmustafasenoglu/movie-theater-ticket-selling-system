@@ -14,7 +14,7 @@ sequenceDiagram
     else a seat was held or sold meanwhile (BR2)
         System-->>Customer: showSeatsUnavailable()
     end
-    opt customer checks the booking later
+    opt customer checks the booking later (API: GET /bookings/{id})
         Customer->>System: viewBooking(bookingId)
         System-->>Customer: showBookingSummary(bookingId, status, seats, totalPrice, expiresAt)
     end

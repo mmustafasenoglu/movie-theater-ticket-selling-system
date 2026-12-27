@@ -32,9 +32,10 @@ def build() -> Path:
     ax.plot(days, ideal, color="#9aaabb", linestyle="--", linewidth=1.6, label="Ideal")
     ax.plot([d for d, _ in rows], [sp for _, sp in rows], color="#c46d3c", linewidth=2.4,
             marker="o", markersize=6, label="Actual (Trello Done)")
-    for day, sp in rows:
-        ax.annotate(f"{sp} SP", (day, sp), textcoords="offset points", xytext=(8, 6),
-                    fontsize=9, color="#c46d3c")
+    last_day, last_sp = rows[-1]
+    ax.annotate(f"{last_sp} SP open on {last_day:%d %b}\n(no card in Done - Sprint 2)" if last_sp else f"0 SP on {last_day:%d %b}",
+                (last_day, last_sp), textcoords="offset points", xytext=(10, -34),
+                fontsize=8.5, color="#c46d3c")
     ax.set_xlim(SPRINT_START - timedelta(hours=8), SPRINT_END + timedelta(hours=8))
     ax.set_ylim(0, COMMITTED_SP + 2)
     ax.set_ylabel("Story points remaining")

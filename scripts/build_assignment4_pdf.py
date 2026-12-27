@@ -4,6 +4,8 @@ Requires reportlab and pillow. Run scripts/burndown.py first so the chart is cur
 Uses Arial on macOS and the metric-compatible Liberation Sans elsewhere.
 """
 
+import json
+from datetime import date
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -23,6 +25,16 @@ OUTPUT = ROOT / "output" / "pdf" / "assignment4_sprint2.pdf"
 DIAGRAMS = ROOT / "docs" / "diagrams"
 BOARD_URL = "https://trello.com/b/7FKvxjna/movie-theater-ticket-selling-system-sprint-board"
 REPO_URL = "https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system"
+STATUS = json.loads((ROOT / "docs" / "sprint2" / "status.json").read_text(encoding="utf-8"))
+GH, BOARD, TESTS = STATUS["github"], STATUS["board"], STATUS["tests"]
+MERGED = bool(GH["merged"])
+DONE_SP = {"US4": 8, "US5": 5}
+COMPLETED_SP = sum(DONE_SP[story] for story in BOARD["done_sprint2"])
+
+
+def long_date(value: str) -> str:
+    day = date.fromisoformat(value)
+    return f"{day.day} {day:%B %Y}"
 
 FONT_CANDIDATES = [
     (Path("/System/Library/Fonts/Supplemental/Arial.ttf"), Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf")),
@@ -166,7 +178,7 @@ def build() -> Path:
     c.drawString(42, y - 6, "Sprint #2 - Seat Holds and Bookings")
     y -= 32
     y = draw_p(c, "<b>Team:</b> Muhammet Mustafa Şenoğlu (231805041) and Süleyman Efe Kazan (231805054)<br/>"
-                  "<b>Updated:</b> 26 December 2026  |  <b>Due:</b> 29 December 2026, 23:59 (Europe/Istanbul)",
+                  f"<b>Updated:</b> {long_date(STATUS['report_date'])}  |  <b>Due:</b> 29 December 2026, 23:59 (Europe/Istanbul)",
                y, style=SMALL)
     y = callout(c, "This report continues the domain model (Assignment #1), the Agile plan (Assignment #2) and the "
                    "Sprint 1 increment (Assignment #3). It addresses Option B of Assignment #4. Updated SSDs for every "
@@ -234,21 +246,21 @@ def build() -> Path:
     y = draw_p(c, f"<b>Board:</b> {link(BOARD_URL, 'Movie Theater Ticket Selling System - Sprint Board')} "
                   "(lists: Product Backlog / Sprint 2 Backlog / In Progress / Done - Sprint 2).", y)
     y = draw_table(c, [
-        ["Board list", "State on 26 December 2026"],
+        ["Board list", f"State checked on {BOARD['checked_at']}"],
         ["Product Backlog", "16 cards; US6 and US7 carry refinement comments; US7 re-estimated to 2 SP"],
-        ["Sprint 2 Backlog (Dec 26 - Dec 29)", "Empty: US4 and US5 were planned here, then pulled into In Progress"],
-        ["In Progress", "US4 (4/5 tasks) and US5 (4/5 tasks); only T5, review and merge, is open"],
-        ["Done - Sprint 2", "Empty until the sprint2 pull request is merged (Definition of Done)"],
+        ["Sprint 2 Backlog (Dec 26 - Dec 29)", "Empty: US4 and US5 were planned here on 26 Dec, then pulled into In Progress"],
+        ["In Progress", "None" if MERGED else f"US4: {BOARD['us4']}; US5: {BOARD['us5']}"],
+        ["Done - Sprint 2", ", ".join(BOARD["done_sprint2"]) or "Empty: no story has met the Definition of Done"],
         ["Sprint Review & Retrospective", "Sprint 1 review/retro cards and the Sprint 2 Plan card (goal, velocity, scope)"],
     ], [170, 341], y, font_size=7.9, padding=5)
     y = draw_p(c, "<b>Definition of Done:</b> acceptance tests pass, the pull request is reviewed and merged into main, "
                   "and the card is moved to Done - Sprint 2. A story burns down only at that point. "
-                  "Page 12 shows the board on 26 December.", y, style=SMALL)
+                  f"Page 12 shows the board as checked on {BOARD['checked_at']}.", y, style=SMALL)
     y -= 4
     y = draw_section(c, "Sprint burndown", y)
     y = draw_image(c, ROOT / "docs" / "sprint2" / "burndown.png", y, WIDTH, 250)
-    y = draw_p(c, "The chart is drawn from docs/sprint2/burndown.csv, which records the open story points at the "
-                  "end of each sprint day as shown on the board (scripts/burndown.py).", y, style=SMALL)
+    y = draw_p(c, "The actual line comes only from days on which the board was checked (docs/sprint2/burndown.csv, "
+                  "drawn by scripts/burndown.py). Days after the last check are left blank, not estimated.", y, style=SMALL)
     assert y > 50, f"Page 3 overflow: {y}"
     c.showPage()
 
@@ -282,28 +294,47 @@ def build() -> Path:
     ], [215, 296], y, font_size=7.6, padding=4)
     y = callout(c, "<b>Run:</b> <font face='Arial-Bold'>python3 app.py</font> and open http://127.0.0.1:8000. "
                    "<b>Verify:</b> <font face='Arial-Bold'>python3 -m unittest discover -s tests -v</font>. "
-                   "On 26 December 2026 all 18 tests passed (5 Sprint 1 regression + 13 Sprint 2).", y)
-    y = draw_p(c, f"<b>Repository:</b> {link(REPO_URL, 'github.com/mmustafasenoglu/movie-theater-ticket-selling-system')} "
-                  "- Sprint 2 work is on branch <b>sprint2</b> and enters main through a pull request.", y, style=SMALL)
+                   f"On {long_date(TESTS['date'])} all {TESTS['passed']} tests passed on the {TESTS['where']} "
+                   f"({TESTS['sprint1']} Sprint 1 regression + {TESTS['sprint2']} Sprint 2).", y)
+    repo_link = link(REPO_URL, "github.com/mmustafasenoglu/movie-theater-ticket-selling-system")
+    if MERGED:
+        repo_status = (f"Sprint 2 was merged into main on {long_date(GH['merged_date'])} through "
+                       f"{link(GH['pr_url'], 'its pull request')}, reviewed by {GH['reviewed_by']}.")
+    elif GH["pr_url"]:
+        repo_status = f"Sprint 2 is in {link(GH['pr_url'], 'an open pull request')}; it has not been reviewed or merged yet."
+    elif GH["sprint2_pushed"]:
+        repo_status = "Branch sprint2 is on GitHub; no pull request has been opened yet."
+    else:
+        repo_status = (f"<b>Status on {long_date(STATUS['report_date'])}:</b> the Sprint 2 commits are on the local "
+                       f"branch sprint2 only. GitHub main is still at the Sprint 1 commit {GH['main_commit']}; "
+                       "there is no pull request and no review yet.")
+    y = draw_p(c, f"<b>Repository:</b> {repo_link}. {repo_status}", y, style=SMALL)
     assert y > 50, f"Page 4 overflow: {y}"
     c.showPage()
 
     # Page 5: review and retrospective.
     y = header(c, 5, "Sprint review and retrospective")
     y = draw_section(c, "7. Sprint review", y)
-    y = draw_p(c, "<b>Completed:</b> US4 and US5 are implemented, integrated with the Sprint 1 seat map and covered "
-                  "by 13 acceptance tests. The Sprint 1 tests still pass.", y)
-    y = draw_p(c, "<b>Demo (pages 13-14):</b> the customer opens <i>The Last Orbit</i>, picks A6 and B1 (A2 is held, "
-                  "A3 is sold), enters a name and e-mail and creates the booking. The page shows Booking #4, Pending, "
-                  "seats A6 and B1, total 360 TL and the hold end time; the seat map then shows both seats as held.", y)
-    y = draw_p(c, "<b>Open at the time of this report:</b> review and merge of the sprint2 pull request (US4-T5, "
-                  "US5-T5). The cards move to Done - Sprint 2 after the merge.", y)
+    if MERGED:
+        y = draw_p(c, f"<b>Completed:</b> {', '.join(BOARD['done_sprint2'])} met the Definition of Done "
+                      f"({COMPLETED_SP} of 13 SP). The Sprint 1 tests still pass.", y)
+    else:
+        y = draw_p(c, f"<b>Done as of {long_date(STATUS['report_date'])}: 0 of 13 SP.</b> US4 and US5 are implemented, "
+                      "integrated with the Sprint 1 seat map and pass their 13 acceptance tests, but they are not Done: "
+                      "the code has not been pushed, reviewed or merged (task T5 on both cards).", y)
+    y = draw_p(c, "<b>Demo (pages 13-14, local build):</b> the customer opens <i>The Last Orbit</i> and picks A6 and B1. "
+                  "A2 (held) and A3 (taken) come from the Sprint 1 sample data; Sprint 2 does not take payments or "
+                  "issue tickets. After name and e-mail, the page shows Booking #4, Pending, seats A6 and B1, total "
+                  "360 TL and the hold end time; the seat map then shows both seats as held.", y)
+    if not MERGED:
+        y = draw_p(c, "<b>Still open:</b> push branch sprint2, open the pull request, human review and merge "
+                      "(US4-T5, US5-T5), then move both cards to Done - Sprint 2.", y)
     y -= 4
     y = draw_section(c, "8. Sprint retrospective", y)
     y = draw_p(c, "<b>Worked well:</b> Writing each acceptance criterion as a test made BR1-BR3 concrete and caught edge cases (duplicate seats, past screenings). "
                   "Keeping the Sprint 1 schema meant no migration was needed.", y)
-    y = draw_p(c, "<b>Needs improvement:</b> Sprint 2 started late and runs only four days, so the burndown has "
-                  "few points. Code review is the last step, which leaves little time to act on review comments.", y)
+    y = draw_p(c, "<b>Needs improvement:</b> Sprint 2 started late and runs only four days. Integration was left to "
+                  "the end: the code stayed on one laptop, so the burndown stayed flat and there was no review time.", y)
     y = draw_table(c, [
         ["Action for Sprint 3", "Owner / timing"],
         ["Start Sprint 3 planning (US6, US7) on the first day after this submission.", "Both / Sprint 3 day 1"],
@@ -314,9 +345,11 @@ def build() -> Path:
     y = draw_table(c, [
         ["Sprint 1 action", "Applied?", "Evidence"],
         ["Record progress on the board during the sprint", "Partly",
-         "Planning, task progress and refinement recorded on 26 Dec; daily rows continue in burndown.csv"],
-        ["Use the shared repository from planning; working build before Done", "Yes",
-         "sprint2 branch from main; Done only after tests pass and the PR is merged"],
+         "Planning, tasks and refinement recorded on 26 Dec; status comments on US4/US5 and a burndown check on 27 Dec"],
+        ["Use the shared repository from planning; working build before Done",
+         "Yes" if MERGED else "No",
+         "sprint2 merged into main through a reviewed PR" if MERGED else
+         f"sprint2 was not pushed to GitHub by {long_date(STATUS['report_date'])}; Done is held back until review and merge"],
         ["Acceptance check per story; capture demo evidence during the sprint", "Yes",
          "One test class per story; demo screenshots taken on 26 Dec"],
     ], [196, 52, 263], y, font_size=7.9, padding=5)
@@ -338,11 +371,12 @@ def build() -> Path:
         page += 1
     image_page(c, page, "Design class diagram  /  Sprint 1 + Sprint 2 increment", DIAGRAMS / "design-class.png",
                size=A3, note="BookingController is the system-operation controller (GRASP Controller). "
-                             "Payment and Booking.confirm()/expire() belong to Sprint 3 (US6, US7).")
+                             "Payment, Booking.confirm()/expire() and Ticket.issue()/release() belong to Sprint 3 (US6, US7).")
     page += 1
-    image_page(c, page, "Trello board  /  26 December 2026", ROOT / "docs" / "demo" / "sprint2-board-in-progress.png",
-               size=landscape(A3), note="Sprint 2 Backlog renamed for 26-29 Dec; US4 and US5 In Progress with 4/5 tasks; "
-                                        "Done - Sprint 2 added; Sprint 1 cards remain in Done - Sprint 1.")
+    image_page(c, page, f"Trello board  /  {BOARD['checked_at']}", ROOT / BOARD["screenshot"],
+               size=landscape(A3), note=("US4 and US5 In Progress with 4/5 tasks and a status comment; "
+                                         "Done - Sprint 2 is empty; Sprint 1 cards remain in Done - Sprint 1."
+                                         if not MERGED else "Board after the Sprint 2 merge."))
     page += 1
     image_page(c, page, "Working increment  /  Seat selection", ROOT / "docs" / "demo" / "sprint2-seat-selection.png",
                size=landscape(A3), note="A6 and B1 selected (orange); A2 held and A3 sold by sample data; total 360 TL.")

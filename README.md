@@ -16,7 +16,10 @@ The seat check and the insert run in one write transaction behind a lock, so two
 - [Sprint 2 submission PDF](output/pdf/assignment4_sprint2.pdf) — rebuild with `python3 scripts/burndown.py && python3 scripts/build_assignment4_pdf.py` (needs `pip install reportlab pillow matplotlib`)
 - [Sprint 2 burndown data](docs/sprint2/burndown.csv) — add one row per sprint day from the Trello board
 - [SSDs for US1–US5 and the design class diagram](docs/diagrams/README.md)
-- [Seat selection demo](docs/demo/sprint2-seat-selection.png), [booking created demo](docs/demo/sprint2-booking-created.png), [board on 26 Dec](docs/demo/sprint2-board-in-progress.png)
+- [Seat selection demo](docs/demo/sprint2-seat-selection.png), [booking created demo](docs/demo/sprint2-booking-created.png), [board on 27 Dec](docs/demo/sprint2-board-2026-12-27.png)
+- [Sprint 2 status](docs/sprint2/status.json) — the report reads push, pull request, review, merge and board state from this file
+
+After the pull request is reviewed and merged: fill `github` in `docs/sprint2/status.json` (`sprint2_pushed`, `pr_url`, `reviewed_by`, `merged`, `merged_date`), move US4/US5 to Done - Sprint 2 on Trello, add that day's row to `burndown.csv`, put a new board screenshot in `board`, and rebuild the PDF.
 
 ---
 

@@ -1,0 +1,25 @@
+{
+  "report_date": "2026-12-27",
+  "tests": {
+    "date": "2026-12-27",
+    "where": "local sprint2 branch",
+    "passed": 18,
+    "sprint1": 5,
+    "sprint2": 13
+  },
+  "github": {
+    "sprint2_pushed": false,
+    "main_commit": "e2bcf66",
+    "pr_url": null,
+    "reviewed_by": null,
+    "merged": false,
+    "merged_date": null
+  },
+  "board": {
+    "checked_at": "27 December 2026, 14:32",
+    "screenshot": "docs/demo/sprint2-board-2026-12-27.png",
+    "us4": "In Progress, 4/5 tasks (T5 review and merge open)",
+    "us5": "In Progress, 4/5 tasks (T5 review and merge open)",
+    "done_sprint2": []
+  }
+}
