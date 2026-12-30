@@ -6,9 +6,11 @@
 
 **Repository:** https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system
 
+**Draft pull request:** https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system/pull/1
+
 **Board:** https://trello.com/b/7FKvxjna/movie-theater-ticket-selling-system-sprint-board
 
-**Evidence status:** Local build verified on 30 December 2026. Team review, board outcome and remote publication still require verification before the final submission.
+**Evidence status:** Local build verified and source published in a draft pull request on 30 December 2026. Team review, merge, final board outcome and release tag still require verification before the final submission.
 
 ## 1. Backlog refinement and MVP scope
 
@@ -81,8 +83,8 @@ The Selenium class has five executable tests covering ST-01 to ST-08; ST-09 and 
 
 | ID | Description | Severity | Steps to reproduce | Status | Fix commit |
 | --- | --- | --- | --- | --- | --- |
-| DEF-01 | Supplied Sprint 2 Python server's 8-way race check can fail with a BrokenPipe transport error under simultaneous requests. | Medium | In the supplied ZIP, run `python3 -m unittest tests.test_sprint2.US4SelectAndHoldSeatsTests.test_two_customers_racing_for_one_seat_only_one_wins` on this machine. | Fixed in final Java server (connection backlog 64 and serialized booking transaction); eight-way integrated check passes. | `03bbc40` (local branch) |
-| DEF-02 | An expired hold could remain labeled Pending in the browser after a rejected checkout. | Medium | Create a hold, set `expires_at` to the past, click demo payment. | Fixed: the browser reloads the booking status and seat map; Selenium ST-07 passes. | `03bbc40` (local branch) |
+| DEF-01 | Supplied Sprint 2 Python server's 8-way race check can fail with a BrokenPipe transport error under simultaneous requests. | Medium | In the supplied ZIP, run `python3 -m unittest tests.test_sprint2.US4SelectAndHoldSeatsTests.test_two_customers_racing_for_one_seat_only_one_wins` on this machine. | Fixed in final Java server (connection backlog 64 and serialized booking transaction); eight-way integrated check passes. | `03bbc40` (draft PR #1) |
+| DEF-02 | An expired hold could remain labeled Pending in the browser after a rejected checkout. | Medium | Create a hold, set `expires_at` to the past, click demo payment. | Fixed: the browser reloads the booking status and seat map; Selenium ST-07 passes. | `03bbc40` (draft PR #1) |
 
 No defect is marked fixed without a passing regression check. Known product limits: bookings are unauthenticated demo records; payment is simulated; SQLite targets this small classroom workload.
 
@@ -102,7 +104,7 @@ No defect is marked fixed without a passing regression check. Known product limi
 
 ## 8. Sprint review and project retrospective (local progress)
 
-**Observed local review:** The Java MVP runs as a single product; Selenium traversed the catalog-to-ticket flow and error paths. The scope completed in code is US1-US7. Real payment, authentication, cancellation and administrative stories are excluded. The final team review, Trello Done state, and publication are not yet verified; this is not presented as a completed board outcome.
+**Observed local review:** The Java MVP runs as a single product; Selenium traversed the catalog-to-ticket flow and error paths. The scope completed in code is US1-US7. Real payment, authentication, cancellation and administrative stories are excluded. Source is published in draft PR #1. The final team review, merge, Trello Done state, and release tag are not yet verified; this is not presented as a completed board outcome.
 
 **Whole-project retrospective:** Sprint 1 established a testable browsing baseline. Sprint 2 added hold and booking behavior but, according to the supplied 27 December report, its code remained on one laptop and review/merge was delayed. Sprint 3 adds explicit unit, browser, performance, and security checks. A repeat of the late integration problem remains the largest process risk until the shared repository and board are updated.
 
