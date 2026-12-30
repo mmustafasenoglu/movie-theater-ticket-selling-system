@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Movie Theater · Sprint 2</title>
+    <title>Movie Theater · MVP</title>
     <link rel="stylesheet" href="/static/styles.css">
     <script src="/static/app.js" defer></script>
   </head>
   <body>
     <main class="shell">
       <header class="hero">
-        <div class="eyebrow">MOVIE THEATER TICKET SELLING SYSTEM <span>·</span> SPRINT 2</div>
+        <div class="eyebrow">MOVIE THEATER TICKET SELLING SYSTEM <span>·</span> FINAL MVP</div>
         <h1>Find your next screening.</h1>
-        <p>Browse movies, compare showtimes, pick your seats and hold them while you book.</p>
-        <div class="scope">Seats are held for 10 minutes · Payment arrives in Sprint 3</div>
+        <p>Browse movies, choose seats, and complete a demo checkout.</p>
+        <div class="scope">Seats are held for 10 minutes · No real payment is collected</div>
       </header>
 
       <div class="content">
@@ -47,10 +47,15 @@
             <button id="book-button" type="submit" class="primary" disabled>Hold seats &amp; create booking</button>
           </form>
           <div id="booking-result" class="booking-result" aria-live="polite" hidden></div>
+          <div id="payment-panel" class="booking-form" hidden>
+            <label><input id="simulate-failure" type="checkbox"> Simulate a failed payment</label>
+            <button id="pay-button" type="button" class="primary">Complete demo payment</button>
+            <p id="payment-message" class="form-error" role="status"></p>
+          </div>
         </section>
       </div>
 
-      <footer>Sprint 2 working increment · US1 + US2 + US3 + US4 + US5</footer>
+      <footer>Final MVP · US1 + US2 + US3 + US4 + US5 + US6 + US7</footer>
     </main>
   </body>
 </html>

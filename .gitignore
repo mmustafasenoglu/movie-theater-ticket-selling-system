@@ -5,3 +5,6 @@ data/*.sqlite3-*
 .DS_Store
 tmp/
 output/*.zip
+target/
+dependency-reduced-pom.xml
+output/demo/*.log

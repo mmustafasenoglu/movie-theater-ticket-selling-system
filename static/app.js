@@ -68,6 +68,7 @@ async function selectMovie(movie) {
   seatContext.textContent = "Choose a screening to inspect its auditorium.";
   bookingForm.hidden = true;
   bookingResult.hidden = true;
+  paymentPanel.hidden = true;
   try {
     const { screenings } = await getJson(`/movies/${movie.movieId}/screenings`);
     if (!screenings.length) {
@@ -102,6 +103,10 @@ const bookButton = document.querySelector("#book-button");
 const bookingError = document.querySelector("#booking-error");
 const selectionSummary = document.querySelector("#selection-summary");
 const bookingResult = document.querySelector("#booking-result");
+const paymentPanel = document.querySelector("#payment-panel");
+const paymentMessage = document.querySelector("#payment-message");
+const payButton = document.querySelector("#pay-button");
+let currentBookingId = null;
 
 let currentScreening = null;
 let selectedSeats = new Map();
@@ -136,7 +141,10 @@ async function selectScreening(screening, keepResult = false) {
   });
   currentScreening = screening;
   selectedSeats = new Map();
-  if (!keepResult) bookingResult.hidden = true;
+  if (!keepResult) {
+    bookingResult.hidden = true;
+    paymentPanel.hidden = true;
+  }
   showMessage(seatContainer, "Loading seats…");
   try {
     const data = await getJson(`/screenings/${screening.screeningId}/seats`);
@@ -191,6 +199,7 @@ async function selectScreening(screening, keepResult = false) {
 }
 
 function showBooking(booking) {
+  currentBookingId = booking.bookingId;
   bookingResult.replaceChildren();
   const title = document.createElement("h3");
   title.textContent = `Booking #${booking.bookingId} · ${booking.status}`;
@@ -199,7 +208,9 @@ function showBooking(booking) {
     `${booking.screening.movie} · ${booking.screening.cinema} · ${booking.screening.auditorium}`,
     `${formatDate(booking.screening.startDateTime)}`,
     `Seats ${seats} · Total ${formatPrice(booking.totalPrice)}`,
-    `Held for ${booking.customer.fullName} until ${new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }).format(new Date(booking.expiresAt))}. Payment arrives in Sprint 3.`,
+    booking.status === "Pending"
+      ? `Held for ${booking.customer.fullName} until ${new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }).format(new Date(booking.expiresAt))}. Complete demo payment before expiry.`
+      : booking.status === "Confirmed" ? "Demo payment succeeded. Tickets issued." : "The hold expired; seats were released.",
   ];
   bookingResult.append(title, ...lines.map((text) => {
     const paragraph = document.createElement("p");
@@ -207,7 +218,35 @@ function showBooking(booking) {
     return paragraph;
   }));
   bookingResult.hidden = false;
+  paymentPanel.hidden = booking.status !== "Pending";
+  paymentMessage.textContent = "";
 }
+
+payButton.addEventListener("click", async () => {
+  if (!currentBookingId) return;
+  payButton.disabled = true;
+  paymentMessage.textContent = "Processing demo payment…";
+  try {
+    const response = await fetch(`/bookings/${currentBookingId}/payments`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({method: "demo", simulateSuccess: !document.querySelector("#simulate-failure").checked}),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      paymentMessage.textContent = data.error || "Payment failed.";
+      if (response.status === 409) {
+        const latest = await getJson(`/bookings/${currentBookingId}`);
+        showBooking(latest);
+        await selectScreening(currentScreening, true);
+      }
+      return;
+    }
+    showBooking(data);
+    await selectScreening(currentScreening, true);
+  } catch (error) {
+    paymentMessage.textContent = "Network error. Please try again.";
+  } finally { payButton.disabled = false; }
+});
 
 bookingForm.addEventListener("submit", async (event) => {
   event.preventDefault();
