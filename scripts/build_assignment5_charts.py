@@ -30,11 +30,11 @@ def velocity():
     ax.set_ylim(0, max(committed) + 4)
     ax.grid(axis="y", color="#e2e8ef")
     ax.set_axisbelow(True)
-    ax.set_title("Velocity - latest supplied board evidence", loc="left", color="#123057", weight="bold")
+    ax.set_title("Velocity - verified board status", loc="left", color="#123057", weight="bold")
     for i, row in enumerate(rows):
         ax.text(i, committed[i] + .3, f'as of {row["as_of"]}', ha="center", fontsize=8, color="#52657a")
     ax.legend(frameon=False)
-    fig.text(.12, .01, "Sprint 2 and 3 are provisional until final Trello Done evidence is supplied.", fontsize=8, color="#52657a")
+    fig.text(.12, .01, "Board checked 30 Dec: Sprint 2 still has 0 Done; Sprint 3 has 13 carryover + 7 new SP in progress.", fontsize=8, color="#52657a")
     fig.tight_layout(rect=(0, .05, 1, 1))
     fig.savefig(DATA / "velocity.png")
     plt.close(fig)
@@ -48,19 +48,20 @@ def burndown():
     actual = [int(row["remaining_sp"]) for row in rows]
     fig, ax = plt.subplots(figsize=(8, 4.5), dpi=180)
     fig.patch.set_facecolor("white")
-    ax.plot([start, end], [7, 0], "--", color="#9cb2c9", label="Ideal")
+    starting_points = actual[0]
+    ax.plot([start, end], [starting_points, 0], "--", color="#9cb2c9", label="Ideal")
     ax.plot(actual_dates, actual, "o-", color="#c46d3c", linewidth=2.5, label="Observed")
     ax.set_xlim(start, end)
     ax.set_xticks([date(2026, 12, 30), date(2027, 1, 2), date(2027, 1, 5),
                    date(2027, 1, 8), date(2027, 1, 12)],
                   ["30 Dec", "2 Jan", "5 Jan", "8 Jan", "12 Jan"])
-    ax.set_ylim(-.5, 8)
+    ax.set_ylim(-1, starting_points + 2)
     ax.set_ylabel("Remaining story points")
     ax.grid(axis="y", color="#e2e8ef")
     ax.set_axisbelow(True)
     ax.set_title("Sprint 3 burndown - observed points only", loc="left", color="#123057", weight="bold")
     ax.legend(frameon=False)
-    fig.text(.12, .01, "Later days are intentionally blank until the board is checked.", fontsize=8, color="#52657a")
+    fig.text(.12, .01, "20 SP = 13 carried from Sprint 2 + 7 new. Later days are blank until checked.", fontsize=8, color="#52657a")
     fig.tight_layout(rect=(0, .05, 1, 1))
     fig.savefig(DATA / "sprint3_burndown.png")
     plt.close(fig)

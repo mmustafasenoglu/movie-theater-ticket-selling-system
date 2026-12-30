@@ -10,11 +10,11 @@
 
 **Board:** https://trello.com/b/7FKvxjna/movie-theater-ticket-selling-system-sprint-board
 
-**Evidence status:** Local build verified and source published in a draft pull request on 30 December 2026. Team review, merge, final board outcome and release tag still require verification before the final submission.
+**Evidence status:** Local build and the shared Trello board were checked on 30 December 2026. Source is published in a draft pull request. Team review, merge, Sprint 3 Done outcome and release tag remain open.
 
 ## 1. Backlog refinement and MVP scope
 
-The submitted Sprint 1 report documents US1-US3 as Done (10 SP). The supplied Sprint 2 source and report show US4 (8 SP) and US5 (5 SP) implemented locally, with tests, but their 27 December board snapshot records 0 of 13 SP Done: review, merge, and card moves were still open. No later board evidence has yet been supplied. This report therefore uses **10 SP** as verified Sprint 1 velocity and **0 SP documented Done as of the latest supplied Sprint 2 snapshot**. It does not claim that 0 remained the final 29 December outcome.
+The submitted Sprint 1 report documents US1-US3 as Done (10 SP). The supplied Sprint 2 source and report show US4 (8 SP) and US5 (5 SP) implemented locally, with tests, but their 27 December board snapshot recorded 0 of 13 SP Done because review and merge remained open. The shared Trello board was checked again on 30 December: US4 and US5 were still In Progress and Done - Sprint 2 was empty. Thus **Sprint 2 has 0 verified Done SP as of 30 December**, while its code is carried into the final increment. The board has no separately recorded 29 December review outcome, so that event is not invented.
 
 The MVP comprises US1-US7: browse movies, choose a showtime, inspect seats, select and hold seats, create a Pending booking, complete a simulated payment with issued tickets, and release unpaid expired holds. US8-US14 remain outside the MVP. Real payment, authentication, cancellation, and administrative screens are excluded; they are not needed to demonstrate a safe classroom purchase flow.
 
@@ -28,7 +28,7 @@ The MVP comprises US1-US7: browse movies, choose a showtime, inspect seats, sele
 
 **Sprint goal:** deliver one runnable MVP that carries the customer from catalog to issued ticket, handles failed payments without losing an active hold, and automatically releases unpaid expired holds.
 
-**Capacity decision:** US6+US7 add 7 SP, under Sprint 1's observed 10 SP. US4+US5 review/merge work may carry forward if the final Sprint 2 board confirms they were not Done. Their code was already implemented in the supplied source, so that remaining work is review and integration rather than rewriting 13 SP. This distinction must be reconciled with the actual 29 December board before the final velocity chart is fixed.
+**Capacity decision:** US6+US7 add 7 SP of new functionality, under Sprint 1's observed 10 SP. US4+US5 carry 13 SP into Sprint 3 because they are not Done on the checked board. Their code was already implemented in the supplied source, so the remaining work is integration, review and merge. The Sprint 3 board and burndown therefore track **20 SP total** (13 carried + 7 new), without treating the 13 SP as new development effort.
 
 ## 2. Sprint backlog and tasks
 
@@ -36,7 +36,7 @@ The MVP comprises US1-US7: browse movies, choose a showtime, inspect seats, sele
 | --- | --- | --- |
 | US6 - Pay for a booking (5 SP) | Active Pending booking accepts the demo payment method. Success records payment, changes booking to Confirmed, changes Held tickets to Issued, and shows total and seat labels. Failure records a Failed payment and allows retry before expiry. Expired or already confirmed bookings cannot be paid. | Add Payment storage and atomic confirmation (Muhammet Mustafa); add demo checkout UI (Süleyman Efe); unit/system tests and review (both). |
 | US7 - Expire unpaid bookings (2 SP) | Once `expiresAt` is reached, a Pending booking becomes Expired and its Held tickets become Released. Seats return to free; a late payment is rejected. Confirmed bookings remain confirmed. | Add expiry transaction and seat-map refresh (Muhammet Mustafa); boundary and browser checks (Süleyman Efe). |
-| Carried review of US4/US5, if still open | Review imported hold/booking behavior, fix defects, publish and merge, and update Trello according to the team's Definition of Done. | Both team members; actual board status must be checked. |
+| Carried review of US4/US5 (13 SP) | Review imported hold/booking behavior, fix defects, publish and merge, and update Trello according to the team's Definition of Done. | Both team members; the board confirms these cards are still In Progress. |
 
 Assignments above are a proposed task plan, not claims about each person's code authorship.
 
@@ -104,8 +104,8 @@ No defect is marked fixed without a passing regression check. Known product limi
 
 ## 8. Sprint review and project retrospective (local progress)
 
-**Observed local review:** The Java MVP runs as a single product; Selenium traversed the catalog-to-ticket flow and error paths. The scope completed in code is US1-US7. Real payment, authentication, cancellation and administrative stories are excluded. Source is published in draft PR #1. The final team review, merge, Trello Done state, and release tag are not yet verified; this is not presented as a completed board outcome.
+**Observed local review:** The Java MVP runs as a single product; Selenium traversed the catalog-to-ticket flow and error paths. The scope completed in code is US1-US7. Real payment, authentication, cancellation and administrative stories are excluded. Source is published in draft PR #1. On 30 December the Trello board showed US4-US7 In Progress, 0 SP Done in Sprint 2 and 0 SP Done in Sprint 3. Team review, merge and release tag remain open; this is not presented as a completed board outcome.
 
-**Whole-project retrospective:** Sprint 1 established a testable browsing baseline. Sprint 2 added hold and booking behavior but, according to the supplied 27 December report, its code remained on one laptop and review/merge was delayed. Sprint 3 adds explicit unit, browser, performance, and security checks. A repeat of the late integration problem remains the largest process risk until the shared repository and board are updated.
+**Whole-project retrospective:** Sprint 1 established a testable browsing baseline. Sprint 2 added hold and booking behavior but, according to the supplied 27 December report, its code remained on one laptop and review/merge was delayed. Sprint 3 adds explicit unit, browser, performance, and security checks, and publishes the full increment in a draft PR. A repeat of the late integration problem remains the largest process risk until teammate review and merge are completed.
 
-**Sprint 2 improvement actions:** Acceptance checks and browser evidence were prepared locally. Early pull requests and daily burndown updates cannot be claimed from the supplied artifacts. A current board snapshot is still needed. The attached burndown and all-sprint velocity charts mark unverified values as provisional. A six-minute narrated demo video was generated from actual Selenium screenshots and the recorded passing Maven run; it is an edited walkthrough, not a live screen recording.
+**Sprint 2 improvement actions:** Acceptance checks and browser evidence were prepared locally. Early pull requests and daily burndown updates cannot be claimed from the supplied artifacts. The checked 30 December board state is reflected in the attached burndown and all-sprint velocity charts; later Sprint 3 dates remain blank until observed. A six-minute narrated demo video uses actual Selenium screenshots and a time-ordered replay of an actual Maven/Selenium run; it is an edited walkthrough.
