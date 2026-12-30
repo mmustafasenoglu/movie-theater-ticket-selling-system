@@ -1,0 +1,13 @@
+sequenceDiagram
+    autonumber
+    actor Customer
+    participant System as Movie Theater MVP
+    Customer->>System: viewBooking(bookingId)
+    Note over System: Check current UTC time against expiresAt
+    alt unpaid hold expired
+        System-->>Customer: showBooking(Expired, Released tickets)
+        Customer->>System: viewSeatMap(screeningId)
+        System-->>Customer: showPreviouslyHeldSeats(free)
+    else hold remains active
+        System-->>Customer: showBooking(Pending, Held tickets)
+    end

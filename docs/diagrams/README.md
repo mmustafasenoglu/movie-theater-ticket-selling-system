@@ -11,12 +11,15 @@ Each SSD treats the whole movie theater system as a **black box**. The messages 
 - [US3 - View seat map](ssd-us3.png) ([editable source](ssd-us3.mmd))
 - [US4 - Select and hold seats](ssd-us4.png) ([editable source](ssd-us4.mmd)) — Sprint 2
 - [US5 - Create a booking](ssd-us5.png) ([editable source](ssd-us5.mmd)) — Sprint 2
+- [US6 - Demo payment and ticket issuance](ssd-us6.png) ([editable source](ssd-us6.mmd)) — Sprint 3
+- [US7 - Expire unpaid hold](ssd-us7.png) ([editable source](ssd-us7.mmd)) — Sprint 3
 
 ## Design class diagram
 
 - [Design class diagram of the Sprint 1 + Sprint 2 increment](design-class.png) ([editable source](design-class.mmd))
+- [Final design class diagram of the Java MVP](design-class-final.png) ([editable source](design-class-final.mmd))
 
-The design class diagram refines the nine classes and multiplicities from Assignment #1. Its operations are proposed design behavior for the full project. Sprint 1 implemented catalog, showtime and seat-map reads. Sprint 2 implemented seat holds and booking creation through `BookingController.createBooking`. Payment and `Booking.confirm()/expire()` are Sprint 3 behavior.
+The earlier design class diagram refines the nine classes and multiplicities from Assignment #1. The final diagram updates those concepts for the Java Maven implementation: `TheaterServer` handles HTTP, `TheaterDatabase` owns SQLite transactions, `BookingRules` validates booking and expiry boundaries, and `PaymentService` authorizes the simulated payment. The nine domain concepts and their associations remain visible. Sprint 3 implements payment and unpaid-hold expiry.
 
 Business constraints carried from the domain model:
 

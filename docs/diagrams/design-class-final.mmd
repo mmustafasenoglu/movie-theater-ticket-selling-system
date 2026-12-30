@@ -1,0 +1,97 @@
+classDiagram
+    direction TB
+    class TheaterServer {
+        -HttpServer server
+        -TheaterDatabase db
+        +start() void
+        +close() void
+        -handle(HttpExchange) void
+    }
+    class TheaterDatabase {
+        -Path path
+        -Clock clock
+        -BookingRules rules
+        +movies() Movie[]
+        +screenings(movieId) Screening[]
+        +seats(screeningId) SeatStatus[]
+        +createBooking(request) Booking
+        +booking(bookingId) Booking
+        +pay(bookingId, request) Booking
+        +expireDue() void
+    }
+    class BookingRules {
+        +MAX_SEATS int
+        +HOLD_MINUTES int
+        +validate(request) BookingRequest
+        +requireFuture(start, now) void
+        +requireActiveHold(status, expiresAt, now) void
+    }
+    class PaymentService {
+        -BookingRules rules
+        -Gateway gateway
+        +authorize(status, expiresAt, now, method) bool
+    }
+    class Gateway {
+        <<interface>>
+        +authorize() bool
+    }
+    class Movie {
+        -int id
+        -String title
+        -int durationMinutes
+        -String ageRating
+    }
+    class Cinema {
+        -int id
+        -String name
+        -String address
+    }
+    class Auditorium {
+        -int id
+        -String hallName
+    }
+    class Seat {
+        -int id
+        -String rowLabel
+        -int seatNumber
+    }
+    class Screening {
+        -int id
+        -Instant startDateTime
+        -Decimal baseTicketPrice
+    }
+    class Customer {
+        -int id
+        -String fullName
+        -String email
+    }
+    class Booking {
+        -int id
+        -Instant createdAt
+        -Instant expiresAt
+        -BookingStatus status
+    }
+    class Ticket {
+        -int id
+        -Decimal price
+        -TicketStatus status
+    }
+    class Payment {
+        -int id
+        -Decimal amount
+        -PaymentStatus status
+        -Instant processedAt
+    }
+    TheaterServer --> TheaterDatabase : delegates
+    TheaterDatabase --> BookingRules : validates
+    TheaterDatabase --> PaymentService : authorizes demo payment
+    PaymentService --> Gateway : uses
+    Cinema "1" --> "1..*" Auditorium : contains
+    Auditorium "1" --> "1..*" Seat : contains
+    Movie "1" --> "0..*" Screening : shown in
+    Auditorium "1" --> "0..*" Screening : hosts
+    Customer "1" --> "0..*" Booking : places
+    Screening "1" --> "0..*" Booking : selected by
+    Booking "1" --> "1..*" Ticket : includes
+    Seat "1" --> "0..*" Ticket : assigned to
+    Booking "1" --> "0..*" Payment : attempts

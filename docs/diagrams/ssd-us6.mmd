@@ -1,0 +1,12 @@
+sequenceDiagram
+    autonumber
+    actor Customer
+    participant System as Movie Theater MVP
+    Customer->>System: payBooking(bookingId, demoPayment)
+    alt hold is active and demo payment succeeds
+        System-->>Customer: showConfirmedBooking(issuedTickets, totalPrice)
+    else demo payment fails
+        System-->>Customer: showPaymentFailure(holdStillActive)
+    else hold has expired or booking already confirmed
+        System-->>Customer: showCheckoutError()
+    end
