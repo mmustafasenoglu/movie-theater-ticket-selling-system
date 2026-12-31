@@ -6,11 +6,11 @@
 
 **Repository:** https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system
 
-**Draft pull request:** https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system/pull/1
+**Merged pull request:** https://github.com/mmustafasenoglu/movie-theater-ticket-selling-system/pull/1
 
-**Board:** https://trello.com/b/7FKvxjna/movie-theater-ticket-selling-system-sprint-board
+**Board:** https://trello.com/b/7FKvxjna/movie-theater-ticket-selling-system-sprint-board (private; screenshot attached)
 
-**Evidence status:** Local build and the shared Trello board were checked on 30 December 2026. Source is published in a draft pull request. Team review, merge, Sprint 3 Done outcome and release tag remain open.
+**Evidence status:** The integrated Maven build passed 14 tests on 31 December 2026. PR #1 was merged into main on 31 December. A second developer review was not recorded; this submission was completed by Muhammet Mustafa. The board was last verified with four stories In Progress on 30 December; Sprint 3 Done remains unverified until the board is updated. The final `v1.0` release tag identifies the GitHub source.
 
 ## 1. Backlog refinement and MVP scope
 
@@ -28,17 +28,17 @@ The MVP comprises US1-US7: browse movies, choose a showtime, inspect seats, sele
 
 **Sprint goal:** deliver one runnable MVP that carries the customer from catalog to issued ticket, handles failed payments without losing an active hold, and automatically releases unpaid expired holds.
 
-**Capacity decision:** US6+US7 add 7 SP of new functionality, under Sprint 1's observed 10 SP. US4+US5 carry 13 SP into Sprint 3 because they are not Done on the checked board. Their code was already implemented in the supplied source, so the remaining work is integration, review and merge. The Sprint 3 board and burndown therefore track **20 SP total** (13 carried + 7 new), without treating the 13 SP as new development effort.
+**Capacity decision:** US6+US7 add 7 SP of new functionality, under Sprint 1's observed 10 SP. US4+US5 carry 13 SP into Sprint 3 because they were not Done on the checked board. Their code was already implemented in the supplied source, so the remaining work was integration and release. The Sprint 3 board and burndown track **20 SP total** (13 carried + 7 new), without treating the 13 SP as new development effort.
 
 ## 2. Sprint backlog and tasks
 
 | Story | Acceptance criteria | Planned technical tasks and owner |
 | --- | --- | --- |
-| US6 - Pay for a booking (5 SP) | Active Pending booking accepts the demo payment method. Success records payment, changes booking to Confirmed, changes Held tickets to Issued, and shows total and seat labels. Failure records a Failed payment and allows retry before expiry. Expired or already confirmed bookings cannot be paid. | Add Payment storage and atomic confirmation (Muhammet Mustafa); add demo checkout UI (Süleyman Efe); unit/system tests and review (both). |
-| US7 - Expire unpaid bookings (2 SP) | Once `expiresAt` is reached, a Pending booking becomes Expired and its Held tickets become Released. Seats return to free; a late payment is rejected. Confirmed bookings remain confirmed. | Add expiry transaction and seat-map refresh (Muhammet Mustafa); boundary and browser checks (Süleyman Efe). |
-| Carried review of US4/US5 (13 SP) | Review imported hold/booking behavior, fix defects, publish and merge, and update Trello according to the team's Definition of Done. | Both team members; the board confirms these cards are still In Progress. |
+| US6 - Pay for a booking (5 SP) | Active Pending booking accepts the demo payment method. Success records payment, changes booking to Confirmed, changes Held tickets to Issued, and shows total and seat labels. Failure records a Failed payment and allows retry before expiry. Expired or already confirmed bookings cannot be paid. | Payment storage, atomic confirmation, demo checkout UI and tests (Muhammet Mustafa). |
+| US7 - Expire unpaid bookings (2 SP) | Once `expiresAt` is reached, a Pending booking becomes Expired and its Held tickets become Released. Seats return to free; a late payment is rejected. Confirmed bookings remain confirmed. | Expiry transaction, seat-map refresh, boundary and browser checks (Muhammet Mustafa). |
+| Carried review of US4/US5 (13 SP) | Review imported hold/booking behavior, fix defects, publish and merge, and update Trello according to the team's Definition of Done. | Muhammet Mustafa; PR #1 was merged on 31 December, while the board remains a separate record. |
 
-Assignments above are a proposed task plan, not claims about each person's code authorship.
+The supplied Sprint 2 implementation came from the earlier team submission. Muhammet Mustafa integrated the final Java MVP, tests and release evidence for this assignment. No second developer review is claimed.
 
 ## 3. Final increment and design
 
@@ -55,7 +55,7 @@ The Payment table is added to the existing nine-concept schema. Booking and tick
 | Scope | US1-US7 customer flow, booking/payment/expiry rules, two non-functional requirements |
 | Levels | JUnit 5 unit tests; Mockito-isolated payment gateway; integrated HTTP concurrency/performance checks; Selenium Chrome system tests |
 | Environment | macOS, JDK 25 running Java 17 target bytecode, Maven 3.9.12, Chrome 158, SQLite temporary databases, loopback HTTP |
-| Responsibilities | Planned: Muhammet Mustafa - backend/unit checks; Süleyman Efe - UI/Selenium checks; both - review. The automated run was executed locally; team review is not yet evidenced. |
+| Responsibilities | Muhammet Mustafa - integration, unit, Selenium, performance and security checks. The automated run was executed locally. No second developer review is evidenced. |
 | Pass/fail | All automated assertions pass; 8 concurrent holds yield exactly one 201 and seven 409 responses; p95 of 30 local browse requests is below 1000 ms; untrusted name markup executes zero scripts in Chrome. Any failure blocks a claim of a passing build. |
 
 JUnit 5 cases test valid, invalid and boundary values: 1 and 6 seats accepted; 0, 7 and duplicate seats rejected; invalid e-mail/name/type rejected; future screening and hold-expiry boundaries checked. Mockito substitutes the demo payment gateway and confirms it is never called for invalid payment methods or expired holds.
@@ -75,16 +75,16 @@ The tests ran on the integrated Java web app with real browser interactions. `ST
 | ST-07 | US7 | Set a created hold to an expired time, attempt payment | Expired booking, released seat, late payment refused | Expired displayed, A6 free, checkout refused | Pass |
 | ST-08 | Security NFR | Enter `<img src=x onerror=window.__xss=1>` as customer name | Script never executes; name appears as text | `window.__xss` remained undefined | Pass |
 | ST-09 | Concurrency | Eight parallel customers request the same seat | One success; seven conflicts | One 201 and seven 409 | Pass |
-| ST-10 | Performance NFR | 30 loopback GET requests across catalog/showtimes/seat map | p95 below 1000 ms | p95 = 1 ms on the latest recorded local run | Pass |
+| ST-10 | Performance NFR | 30 loopback GET requests across catalog/showtimes/seat map | p95 below 1000 ms | p95 = 2 ms on the 31 December local run | Pass |
 
-The Selenium class has five executable tests covering ST-01 to ST-08; ST-09 and ST-10 are integrated JUnit checks. Seven other JUnit tests cover isolated business rules and payment decisions. **14 tests passed** on 30 December 2026. See `target/surefire-reports/` after `mvn test` for machine-readable results. The performance result applies to this local environment, not production load.
+The Selenium class has five executable tests covering ST-01 to ST-08; ST-09 and ST-10 are integrated JUnit checks. Seven other JUnit tests cover isolated business rules and payment decisions. **14 tests passed** on 31 December 2026. See `target/surefire-reports/` after `mvn test` for machine-readable results. The performance result applies to this local environment, not production load.
 
 ## 6. Defect report
 
 | ID | Description | Severity | Steps to reproduce | Status | Fix commit |
 | --- | --- | --- | --- | --- | --- |
-| DEF-01 | Supplied Sprint 2 Python server's 8-way race check can fail with a BrokenPipe transport error under simultaneous requests. | Medium | In the supplied ZIP, run `python3 -m unittest tests.test_sprint2.US4SelectAndHoldSeatsTests.test_two_customers_racing_for_one_seat_only_one_wins` on this machine. | Fixed in final Java server (connection backlog 64 and serialized booking transaction); eight-way integrated check passes. | `03bbc40` (draft PR #1) |
-| DEF-02 | An expired hold could remain labeled Pending in the browser after a rejected checkout. | Medium | Create a hold, set `expires_at` to the past, click demo payment. | Fixed: the browser reloads the booking status and seat map; Selenium ST-07 passes. | `03bbc40` (draft PR #1) |
+| DEF-01 | Supplied Sprint 2 Python server's 8-way race check can fail with a BrokenPipe transport error under simultaneous requests. | Medium | In the supplied ZIP, run `python3 -m unittest tests.test_sprint2.US4SelectAndHoldSeatsTests.test_two_customers_racing_for_one_seat_only_one_wins` on this machine. | Fixed in final Java server (connection backlog 64 and serialized booking transaction); eight-way integrated check passes. | `03bbc40` (merged PR #1) |
+| DEF-02 | An expired hold could remain labeled Pending in the browser after a rejected checkout. | Medium | Create a hold, set `expires_at` to the past, click demo payment. | Fixed: the browser reloads the booking status and seat map; Selenium ST-07 passes. | `03bbc40` (merged PR #1) |
 
 No defect is marked fixed without a passing regression check. Known product limits: bookings are unauthenticated demo records; payment is simulated; SQLite targets this small classroom workload.
 
@@ -104,8 +104,8 @@ No defect is marked fixed without a passing regression check. Known product limi
 
 ## 8. Sprint review and project retrospective (local progress)
 
-**Observed local review:** The Java MVP runs as a single product; Selenium traversed the catalog-to-ticket flow and error paths. The scope completed in code is US1-US7. Real payment, authentication, cancellation and administrative stories are excluded. Source is published in draft PR #1. On 30 December the Trello board showed US4-US7 In Progress, 0 SP Done in Sprint 2 and 0 SP Done in Sprint 3. Team review, merge and release tag remain open; this is not presented as a completed board outcome.
+**Observed local review:** The Java MVP runs as a single product; Selenium traversed the catalog-to-ticket flow and error paths. The scope completed in code is US1-US7. Real payment, authentication, cancellation and administrative stories are excluded. Source was merged in PR #1 on 31 December. On 30 December the Trello board showed US4-US7 In Progress, 0 SP Done in Sprint 2 and 0 SP Done in Sprint 3. The release is technically complete; the board outcome is reported only as last observed. No Efe review is claimed.
 
-**Whole-project retrospective:** Sprint 1 established a testable browsing baseline. Sprint 2 added hold and booking behavior but, according to the supplied 27 December report, its code remained on one laptop and review/merge was delayed. Sprint 3 adds explicit unit, browser, performance, and security checks, and publishes the full increment in a draft PR. A repeat of the late integration problem remains the largest process risk until teammate review and merge are completed.
+**Whole-project retrospective:** Sprint 1 established a testable browsing baseline. Sprint 2 added hold and booking behavior but, according to the supplied 27 December report, its code remained on one laptop and review/merge was delayed. Sprint 3 adds explicit unit, browser, performance, and security checks, and publishes and merges the full increment in PR #1. Late integration was addressed by the merged build, but independent review was not performed for this submission.
 
-**Sprint 2 improvement actions:** Acceptance checks and browser evidence were prepared locally. Early pull requests and daily burndown updates cannot be claimed from the supplied artifacts. The checked 30 December board state is reflected in the attached burndown and all-sprint velocity charts; later Sprint 3 dates remain blank until observed. A six-minute narrated demo video uses actual Selenium screenshots and a time-ordered replay of an actual Maven/Selenium run; it is an edited walkthrough.
+**Sprint 2 improvement actions:** Acceptance checks and browser evidence were prepared locally. Early pull requests and daily burndown updates cannot be claimed from the supplied artifacts. The checked 30 December board state is reflected in the attached burndown and all-sprint velocity charts; later Sprint 3 dates remain blank until observed. The narrated demo includes actual Chrome frames recorded during Selenium execution, plus the time-ordered Maven test output. The browser capture is also provided as a separate clip for inspection.

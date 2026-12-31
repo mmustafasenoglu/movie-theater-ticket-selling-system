@@ -44,6 +44,7 @@ def build() -> Path:
         appendix("Expired unpaid hold", ROOT / "docs/assignment5/demo/05-expired-hold.png"),
         appendix("Sprint burndown", ROOT / "docs/assignment5/sprint3_burndown.png"),
         appendix("All-sprint velocity", ROOT / "docs/assignment5/velocity.png"),
+        appendix("Trello board - last verified status", ROOT / "docs/assignment5/trello-before-release.png"),
     ])
     css = """
     @page { size: A4; margin: 16mm 16mm 18mm 16mm; }

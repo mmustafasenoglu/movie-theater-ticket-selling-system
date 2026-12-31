@@ -51,13 +51,13 @@ SLIDES = [
      "The other important negative path is expiry. Once the ten minute hold reaches its deadline, an unpaid Pending booking changes to Expired and its Held tickets change to Released. The seat becomes Free for another customer. A payment attempt after that time is rejected. The browser test forces the expiry time into the past and verifies the status and refreshed seat map."),
     ("Unit and system testing", "JUnit 5 · Mockito · Selenium WebDriver",
      "TEST_RESULTS",
-     "This terminal segment replays the output in arrival order from a recorded Maven test execution. The suite ran fourteen tests with zero failures and zero errors. J Unit five checks valid, invalid and boundary inputs. Mockito isolates the payment authorization dependency. Selenium launches Chrome against the integrated web application and checks the main customer flow, failed payment, expired hold, input validation, and a markup security case."),
+     "The preceding clip shows actual Chrome frames captured during the Selenium tests. This terminal segment replays the output in arrival order from the same Maven test execution. The suite ran fourteen tests with zero failures and zero errors. J Unit five checks valid, invalid and boundary inputs. Mockito isolates the payment authorization dependency. Selenium checks the customer flow, failed payment, expired hold, input validation, and a markup security case."),
     ("Measured quality checks", "Eight-way seat conflict · p95 response time · markup safety",
      "../sprint3_burndown.png",
-     "Beyond functional tests, the eight-way concurrency test verifies that only one customer can hold a contested seat. Thirty local catalog, showtime and seat-map requests produced a ninety fifth percentile response time of one millisecond in the recorded run, under the one second criterion. A Selenium security check enters an HTML image tag as a customer name and confirms its script does not execute."),
-    ("Submission status", "Draft PR published; team review and release pending",
+     "Beyond functional tests, the eight-way concurrency test verifies that only one customer can hold a contested seat. Thirty local catalog, showtime and seat-map requests produced a ninety fifth percentile response time of two milliseconds in the latest run, under the one second criterion. A Selenium security check enters an HTML image tag as a customer name and confirms its script does not execute."),
+    ("Submission status", "PR merged; release prepared",
      "../velocity.png",
-     "The runnable Maven application, automated tests, editable diagrams, PDF report and user manual are prepared. The shared Trello board was checked on December thirtieth. Sprint two still has zero Done points and the Sprint three stories are in progress. The source is published in draft pull request one. Teammate review, merge and the final v one point zero tag are still pending. The report records these facts without claiming an unverified release."),
+     "The runnable Maven application, automated tests, editable diagrams, PDF report and user manual are prepared. The shared Trello board was checked on December thirtieth. Sprint two still had zero Done points and the Sprint three stories were in progress at that check. Pull request one was merged on December thirty first. This assignment was completed by Mustafa; no second developer review is claimed. The report and repository record the verified release status."),
 ]
 
 
@@ -171,6 +171,8 @@ def build() -> Path:
                 "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p", "-c:a", "aac",
                 "-b:a", "128k", "-movflags", "+faststart", str(segment))
         segments.append(segment)
+        if image_name == "05-expired-hold.png":
+            segments.append(ROOT / "output/demo/selenium_browser_execution.mp4")
         print(f"{index+1:02d}/{len(SLIDES)} {title}: {seconds:.1f}s", flush=True)
     listing = TEMP / "segments.txt"
     listing.write_text("".join(f"file '{segment}'\n" for segment in segments))

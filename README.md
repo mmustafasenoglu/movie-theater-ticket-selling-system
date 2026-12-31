@@ -48,4 +48,4 @@ Add `"simulateSuccess":false` to the payment request to exercise a failed attemp
 
 ## Assignment evidence
 
-The Assignment #5 report, test plan, test cases, defect log, traceability matrix, diagrams, charts, screenshots and six-minute demo video are under `docs/assignment5/` and `output/`. The video includes a time-ordered display of the recorded Maven/Selenium test run. Sprint 2 source was imported from the team's submitted ZIP on 30 December 2026; earlier submission artifacts remain in `docs/`.
+The Assignment #5 report, test plan, test cases, defect log, traceability matrix, diagrams, charts, Trello screenshot and demo video are under `docs/assignment5/` and `output/`. The video includes actual Chrome frames captured during Selenium execution and a time-ordered display of the Maven test output. The final source release is tagged `v1.0`. Sprint 2 source was imported from the team's submitted ZIP on 30 December 2026; earlier submission artifacts remain in `docs/`.
