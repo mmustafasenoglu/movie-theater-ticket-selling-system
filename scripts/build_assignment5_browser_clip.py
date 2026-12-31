@@ -51,7 +51,8 @@ def build():
         parts.append(part)
     concat=CAPTURES/'clips.txt'
     concat.write_text(''.join(f"file '{part}'\n" for part in parts))
-    run('ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(concat),'-c','copy','-movflags','+faststart',str(OUTPUT))
+    run('ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(concat),
+        '-c:v','copy','-ar','22050','-ac','1','-c:a','aac','-movflags','+faststart',str(OUTPUT))
     print(OUTPUT)
 
 if __name__=='__main__': build()
