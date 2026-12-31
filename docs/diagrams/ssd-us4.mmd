@@ -1,0 +1,18 @@
+%%{init: {'sequence': {'actorMargin': 160, 'messageMargin': 40, 'noteMargin': 12}}}%%
+sequenceDiagram
+    autonumber
+    actor Customer
+    participant System as Movie Theater Ticket Selling System
+    Customer->>System: selectScreening(screeningId)
+    System-->>Customer: showSeatMap(row, number, status)
+    loop until the selection is complete
+        Customer->>System: toggleSeat(seatId)
+        System-->>Customer: showSelection(selectedSeats, totalPrice)
+    end
+    Customer->>System: holdSeats(screeningId, seatIds)
+    alt every selected seat is still free
+        System-->>Customer: showSeatsHeld(seatIds, expiresAt)
+    else a seat was held or sold meanwhile (BR2)
+        System-->>Customer: showSeatsUnavailable()
+        System-->>Customer: showSeatMap(row, number, status)
+    end

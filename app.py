@@ -1,4 +1,4 @@
-"""Read-only Sprint 1 increment for the movie theater ticket system."""
+"""Movie theater ticket system: Sprint 1 browsing + Sprint 2 seat holds and bookings."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sqlite3
+import threading
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -15,6 +16,19 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DB = ROOT / "data" / "theater.sqlite3"
+HOLD_MINUTES = 10
+MAX_SEATS_PER_BOOKING = 6
+EMAIL_PATTERN = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
+BOOKING_LOCK = threading.Lock()
+
+
+class BookingError(Exception):
+    """A booking request that breaks a business rule; carries the HTTP status to return."""
+
+    def __init__(self, status: int, message: str) -> None:
+        super().__init__(message)
+        self.status = status
+        self.message = message
 
 SCHEMA = """
 PRAGMA foreign_keys = ON;
@@ -184,6 +198,28 @@ def list_screenings(connection: sqlite3.Connection, movie_id: int, now: str) -> 
     ]
 
 
+def active_seat_statuses(connection: sqlite3.Connection, screening_id: int, now: str) -> dict[int, str]:
+    """Seats with an active ticket for one screening: 'taken' (Issued) or 'held' (unexpired Held).
+
+    Business rule 2: a seat can have at most one active (Held or Issued) ticket per screening.
+    An expired hold no longer blocks the seat, even before US7 marks the booking Expired.
+    """
+    ticket_rows = connection.execute(
+        """SELECT t.seat_id, t.status AS ticket_status, b.status AS booking_status, b.expires_at
+           FROM ticket AS t JOIN booking AS b ON b.id = t.booking_id
+           WHERE b.screening_id = ?""",
+        (screening_id,),
+    ).fetchall()
+    status_by_seat: dict[int, str] = {}
+    for row in ticket_rows:
+        if row["ticket_status"] == "Issued" and row["booking_status"] == "Confirmed":
+            status_by_seat[row["seat_id"]] = "taken"
+        elif (row["ticket_status"] == "Held" and row["booking_status"] == "Pending"
+              and row["expires_at"] > now and status_by_seat.get(row["seat_id"]) != "taken"):
+            status_by_seat[row["seat_id"]] = "held"
+    return status_by_seat
+
+
 def list_seats(connection: sqlite3.Connection, screening_id: int, now: str) -> dict | None:
     screening = connection.execute(
         """SELECT s.auditorium_id, a.hall_name, c.name AS cinema_name
@@ -199,30 +235,142 @@ def list_seats(connection: sqlite3.Connection, screening_id: int, now: str) -> d
         "SELECT id, row_label, seat_number FROM seat WHERE auditorium_id = ? ORDER BY row_label, seat_number",
         (screening["auditorium_id"],),
     ).fetchall()
-    ticket_rows = connection.execute(
-        """SELECT t.seat_id, t.status AS ticket_status, b.status AS booking_status, b.expires_at
-           FROM ticket AS t JOIN booking AS b ON b.id = t.booking_id
-           WHERE b.screening_id = ?""",
-        (screening_id,),
-    ).fetchall()
-    status_by_seat: dict[int, str] = {}
-    for row in ticket_rows:
-        if row["ticket_status"] == "Issued" and row["booking_status"] == "Confirmed":
-            status_by_seat[row["seat_id"]] = "taken"
-        elif (row["ticket_status"] == "Held" and row["booking_status"] == "Pending"
-              and row["expires_at"] > now and status_by_seat.get(row["seat_id"]) != "taken"):
-            status_by_seat[row["seat_id"]] = "held"
+    status_by_seat = active_seat_statuses(connection, screening_id, now)
     return {
         "screeningId": screening_id,
         "cinema": screening["cinema_name"],
         "auditorium": screening["hall_name"],
-        "readOnly": True,
+        "holdMinutes": HOLD_MINUTES,
         "seats": [
             {"seatId": row["id"], "row": row["row_label"], "number": row["seat_number"],
              "status": status_by_seat.get(row["id"], "free")}
             for row in seat_rows
         ],
     }
+
+
+def get_booking(connection: sqlite3.Connection, booking_id: int) -> dict | None:
+    booking = connection.execute(
+        """SELECT b.id, b.created_at, b.expires_at, b.status, b.screening_id,
+                  c.full_name, c.email, s.start_datetime, m.title,
+                  a.hall_name, ci.name AS cinema_name
+           FROM booking AS b
+           JOIN customer AS c ON c.id = b.customer_id
+           JOIN screening AS s ON s.id = b.screening_id
+           JOIN movie AS m ON m.id = s.movie_id
+           JOIN auditorium AS a ON a.id = s.auditorium_id
+           JOIN cinema AS ci ON ci.id = a.cinema_id
+           WHERE b.id = ?""",
+        (booking_id,),
+    ).fetchone()
+    if booking is None:
+        return None
+    tickets = connection.execute(
+        """SELECT t.id, t.price, t.status, se.id AS seat_id, se.row_label, se.seat_number
+           FROM ticket AS t JOIN seat AS se ON se.id = t.seat_id
+           WHERE t.booking_id = ?
+           ORDER BY se.row_label, se.seat_number""",
+        (booking_id,),
+    ).fetchall()
+    return {
+        "bookingId": booking["id"],
+        "status": booking["status"],
+        "createdAt": booking["created_at"],
+        "expiresAt": booking["expires_at"],
+        "customer": {"fullName": booking["full_name"], "email": booking["email"]},
+        "screening": {
+            "screeningId": booking["screening_id"], "movie": booking["title"],
+            "startDateTime": booking["start_datetime"],
+            "cinema": booking["cinema_name"], "auditorium": booking["hall_name"],
+        },
+        "tickets": [
+            {"ticketId": row["id"], "seatId": row["seat_id"], "row": row["row_label"],
+             "number": row["seat_number"], "price": row["price"], "status": row["status"]}
+            for row in tickets
+        ],
+        "totalPrice": round(sum(row["price"] for row in tickets), 2),
+    }
+
+
+def validate_booking_request(payload: object) -> tuple[int, list[int], str, str]:
+    """Check the request shape before touching the database (US5 input rules)."""
+    if not isinstance(payload, dict):
+        raise BookingError(400, "Request body must be a JSON object.")
+    screening_id = payload.get("screeningId")
+    seat_ids = payload.get("seatIds")
+    full_name = str(payload.get("fullName", "")).strip()
+    email = str(payload.get("email", "")).strip().lower()
+    if not isinstance(screening_id, int) or isinstance(screening_id, bool):
+        raise BookingError(400, "screeningId must be a number.")
+    if not isinstance(seat_ids, list) or not seat_ids:
+        raise BookingError(422, "Select at least one seat.")
+    if not all(isinstance(seat, int) and not isinstance(seat, bool) for seat in seat_ids):
+        raise BookingError(400, "seatIds must be a list of numbers.")
+    if len(set(seat_ids)) != len(seat_ids):
+        raise BookingError(422, "The same seat was selected twice.")
+    if len(seat_ids) > MAX_SEATS_PER_BOOKING:
+        raise BookingError(422, f"A booking can hold at most {MAX_SEATS_PER_BOOKING} seats.")
+    if not full_name:
+        raise BookingError(422, "Enter your full name.")
+    if not EMAIL_PATTERN.fullmatch(email):
+        raise BookingError(422, "Enter a valid e-mail address.")
+    return screening_id, seat_ids, full_name, email
+
+
+def create_booking(connection: sqlite3.Connection, payload: object, now: datetime) -> dict:
+    """US4 + US5: hold the selected seats for HOLD_MINUTES inside one new Pending booking.
+
+    Business rules checked here:
+      BR1 - a booking has at least one ticket and all of them are for its one screening;
+      BR2 - a seat can have at most one active (Held or Issued) ticket per screening;
+      BR3 - every seat must belong to the auditorium that hosts the screening.
+    Raises BookingError for rule violations; the caller holds BOOKING_LOCK and the
+    write transaction so two customers cannot hold the same seat at the same time.
+    """
+    screening_id, seat_ids, full_name, email = validate_booking_request(payload)
+    now_text = timestamp(now)
+    screening = connection.execute(
+        "SELECT id, auditorium_id, start_datetime, base_ticket_price FROM screening WHERE id = ?",
+        (screening_id,),
+    ).fetchone()
+    if screening is None:
+        raise BookingError(404, "Screening not found.")
+    if screening["start_datetime"] <= now_text:
+        raise BookingError(422, "This screening has already started.")
+
+    placeholders = ",".join("?" for _ in seat_ids)
+    hall_seats = {
+        row["id"] for row in connection.execute(
+            f"SELECT id FROM seat WHERE auditorium_id = ? AND id IN ({placeholders})",
+            (screening["auditorium_id"], *seat_ids),
+        )
+    }
+    if hall_seats != set(seat_ids):
+        raise BookingError(422, "Some seats are not in this screening's hall.")
+
+    active = active_seat_statuses(connection, screening_id, now_text)
+    unavailable = sorted(seat for seat in seat_ids if seat in active)
+    if unavailable:
+        raise BookingError(409, "Some seats were just held or sold by someone else. Please choose again.")
+
+    customer = connection.execute("SELECT id FROM customer WHERE email = ?", (email,)).fetchone()
+    if customer is None:
+        customer_id = connection.execute(
+            "INSERT INTO customer (full_name, email) VALUES (?, ?)", (full_name, email)
+        ).lastrowid
+    else:
+        customer_id = customer["id"]
+
+    booking_id = connection.execute(
+        """INSERT INTO booking (customer_id, screening_id, created_at, expires_at, status)
+           VALUES (?, ?, ?, ?, 'Pending')""",
+        (customer_id, screening_id, now_text, timestamp(now + timedelta(minutes=HOLD_MINUTES))),
+    ).lastrowid
+    connection.executemany(
+        "INSERT INTO ticket (booking_id, seat_id, price, status) VALUES (?, ?, ?, 'Held')",
+        [(booking_id, seat_id, screening["base_ticket_price"]) for seat_id in seat_ids],
+    )
+    return get_booking(connection, booking_id)
 
 
 def create_server(host: str = "127.0.0.1", port: int = 8000,
@@ -256,6 +404,12 @@ def create_server(host: str = "127.0.0.1", port: int = 8000,
                 self.send_json(seat_map if seat_map is not None else {"error": "Screening not found"},
                                200 if seat_map is not None else 404)
                 return
+            if match := re.fullmatch(r"/bookings/(\d+)", path):
+                with closing(connect(db_path)) as connection, connection:
+                    booking = get_booking(connection, int(match.group(1)))
+                self.send_json(booking if booking is not None else {"error": "Booking not found"},
+                               200 if booking is not None else 404)
+                return
             if path in static_files:
                 file_path, content_type = static_files[path]
                 body = file_path.read_bytes()
@@ -266,6 +420,31 @@ def create_server(host: str = "127.0.0.1", port: int = 8000,
                 self.wfile.write(body)
                 return
             self.send_json({"error": "Not found"}, 404)
+
+        def do_POST(self) -> None:
+            path = urlsplit(self.path).path
+            if path != "/bookings":
+                self.send_json({"error": "Not found"}, 404)
+                return
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                payload = json.loads(self.rfile.read(length) or b"null")
+            except (ValueError, json.JSONDecodeError):
+                self.send_json({"error": "Request body must be valid JSON."}, 400)
+                return
+            try:
+                with BOOKING_LOCK, closing(connect(db_path)) as connection:
+                    connection.execute("BEGIN IMMEDIATE")
+                    try:
+                        booking = create_booking(connection, payload, datetime.now(timezone.utc))
+                        connection.commit()
+                    except Exception:
+                        connection.rollback()
+                        raise
+            except BookingError as error:
+                self.send_json({"error": error.message}, error.status)
+                return
+            self.send_json(booking, 201)
 
         def send_json(self, value: dict, status: int = 200) -> None:
             body = json.dumps(value, ensure_ascii=False).encode("utf-8")
@@ -284,7 +463,7 @@ def create_server(host: str = "127.0.0.1", port: int = 8000,
 if __name__ == "__main__":
     database = Path(os.environ.get("THEATER_DB_PATH", DEFAULT_DB))
     server = create_server(port=int(os.environ.get("PORT", "8000")), db_path=database)
-    print(f"Sprint 1 app: http://127.0.0.1:{server.server_port}")
+    print(f"Movie theater app (Sprint 2): http://127.0.0.1:{server.server_port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
