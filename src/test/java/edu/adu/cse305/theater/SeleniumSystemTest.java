@@ -28,8 +28,9 @@ class SeleniumSystemTest {
     private TheaterServer server;
     private WebDriver browser;
     private WebDriverWait wait;
+    private DemoBrowserRecorder recorder;
 
-    @BeforeEach void start() throws Exception {
+    @BeforeEach void start(org.junit.jupiter.api.TestInfo testInfo) throws Exception {
         server = new TheaterServer("127.0.0.1", 0, temp.resolve("system.sqlite3"), Clock.systemUTC());
         server.start();
         ChromeOptions options = new ChromeOptions();
@@ -37,13 +38,18 @@ class SeleniumSystemTest {
         if (Files.exists(macChrome)) options.setBinary(macChrome.toFile());
         options.addArguments("--headless=new", "--no-sandbox", "--window-size=1440,1400");
         browser = new ChromeDriver(options);
+        if (Boolean.getBoolean("recordDemo"))
+            recorder = new DemoBrowserRecorder((ChromeDriver) browser, testInfo.getTestMethod().orElseThrow().getName());
         wait = new WebDriverWait(browser, Duration.ofSeconds(12));
         browser.get("http://127.0.0.1:" + server.port());
         wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.cssSelector(".movie-choice"), 1));
     }
-    @AfterEach void stop() {
-        if (browser != null) browser.quit();
-        if (server != null) server.close();
+    @AfterEach void stop() throws Exception {
+        try { if (recorder != null) recorder.close(); }
+        finally {
+            if (browser != null) browser.quit();
+            if (server != null) server.close();
+        }
     }
     private WebElement visible(String selector) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(selector)));

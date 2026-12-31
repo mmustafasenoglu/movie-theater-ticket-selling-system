@@ -17,7 +17,7 @@ def main() -> int:
     events = []
     with LOG.open("w") as log:
         process = subprocess.Popen(
-            ["mvn", "test"], cwd=ROOT, stdout=subprocess.PIPE,
+            ["mvn", "clean", "package", "-DrecordDemo=true"], cwd=ROOT, stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT, text=True, bufsize=1,
         )
         assert process.stdout is not None

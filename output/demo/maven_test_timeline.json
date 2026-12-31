@@ -1,314 +1,454 @@
 [
   {
-    "seconds": 1.02,
+    "seconds": 1.623,
     "line": "[INFO] Scanning for projects..."
   },
   {
-    "seconds": 1.047,
+    "seconds": 1.666,
     "line": "[INFO] "
   },
   {
-    "seconds": 1.047,
+    "seconds": 1.666,
     "line": "[INFO] --------------------< edu.adu.cse305:movie-theater >--------------------"
   },
   {
-    "seconds": 1.047,
+    "seconds": 1.666,
     "line": "[INFO] Building movie-theater 1.0.0-SNAPSHOT"
   },
   {
-    "seconds": 1.047,
+    "seconds": 1.666,
     "line": "[INFO]   from pom.xml"
   },
   {
-    "seconds": 1.047,
+    "seconds": 1.666,
     "line": "[INFO] --------------------------------[ jar ]---------------------------------"
   },
   {
-    "seconds": 1.188,
+    "seconds": 1.949,
     "line": "[INFO] "
   },
   {
-    "seconds": 1.188,
+    "seconds": 1.95,
+    "line": "[INFO] --- clean:3.2.0:clean (default-clean) @ movie-theater ---"
+  },
+  {
+    "seconds": 2.03,
+    "line": "[INFO] Deleting /Users/mustafasenoglu/Documents/ChatGPT/yazilimmüh-sprint3/target"
+  },
+  {
+    "seconds": 2.044,
+    "line": "[INFO] "
+  },
+  {
+    "seconds": 2.044,
     "line": "[INFO] --- resources:3.3.1:resources (default-resources) @ movie-theater ---"
   },
   {
-    "seconds": 1.252,
+    "seconds": 2.127,
     "line": "[INFO] Copying 3 resources from static to target/classes/static"
   },
   {
-    "seconds": 1.255,
+    "seconds": 2.131,
     "line": "[INFO] "
   },
   {
-    "seconds": 1.255,
+    "seconds": 2.131,
     "line": "[INFO] --- compiler:3.14.0:compile (default-compile) @ movie-theater ---"
   },
   {
-    "seconds": 1.322,
-    "line": "[INFO] Nothing to compile - all classes are up to date."
+    "seconds": 2.197,
+    "line": "[INFO] Recompiling the module because of changed source code."
   },
   {
-    "seconds": 1.322,
+    "seconds": 2.202,
+    "line": "[INFO] Compiling 5 source files with javac [debug release 17] to target/classes"
+  },
+  {
+    "seconds": 2.632,
     "line": "[INFO] "
   },
   {
-    "seconds": 1.322,
+    "seconds": 2.632,
     "line": "[INFO] --- resources:3.3.1:testResources (default-testResources) @ movie-theater ---"
   },
   {
-    "seconds": 1.324,
+    "seconds": 2.634,
     "line": "[INFO] skip non existing resourceDirectory /Users/mustafasenoglu/Documents/ChatGPT/yazilimmüh-sprint3/src/test/resources"
   },
   {
-    "seconds": 1.324,
+    "seconds": 2.634,
     "line": "[INFO] "
   },
   {
-    "seconds": 1.324,
+    "seconds": 2.634,
     "line": "[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ movie-theater ---"
   },
   {
-    "seconds": 1.33,
-    "line": "[INFO] Nothing to compile - all classes are up to date."
+    "seconds": 2.639,
+    "line": "[INFO] Recompiling the module because of changed dependency."
   },
   {
-    "seconds": 1.33,
+    "seconds": 2.639,
+    "line": "[INFO] Compiling 6 source files with javac [debug release 17] to target/test-classes"
+  },
+  {
+    "seconds": 2.879,
     "line": "[INFO] "
   },
   {
-    "seconds": 1.33,
+    "seconds": 2.879,
     "line": "[INFO] --- surefire:3.5.3:test (default-test) @ movie-theater ---"
   },
   {
-    "seconds": 1.397,
+    "seconds": 2.998,
     "line": "[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider"
   },
   {
-    "seconds": 1.419,
+    "seconds": 3.029,
     "line": "[INFO] "
   },
   {
-    "seconds": 1.419,
+    "seconds": 3.029,
     "line": "[INFO] -------------------------------------------------------"
   },
   {
-    "seconds": 1.419,
+    "seconds": 3.029,
     "line": "[INFO]  T E S T S"
   },
   {
-    "seconds": 1.419,
+    "seconds": 3.029,
     "line": "[INFO] -------------------------------------------------------"
   },
   {
-    "seconds": 1.686,
+    "seconds": 3.327,
     "line": "[INFO] Running edu.adu.cse305.theater.SeleniumSystemTest"
   },
   {
-    "seconds": 1.801,
+    "seconds": 3.479,
     "line": "WARNING: A restricted method in java.lang.System has been called"
   },
   {
-    "seconds": 1.801,
+    "seconds": 3.479,
     "line": "WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/Users/mustafasenoglu/.m2/repository/org/xerial/sqlite-jdbc/3.50.3.0/sqlite-jdbc-3.50.3.0.jar)"
   },
   {
-    "seconds": 1.801,
+    "seconds": 3.479,
     "line": "WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module"
   },
   {
-    "seconds": 1.801,
+    "seconds": 3.479,
     "line": "WARNING: Restricted methods will be blocked in a future release unless native access is enabled"
   },
   {
-    "seconds": 1.801,
+    "seconds": 3.479,
     "line": ""
   },
   {
-    "seconds": 4.157,
-    "line": "Ara 30, 2026 5:55:38 ÖS org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch"
+    "seconds": 7.31,
+    "line": "Ara 31, 2026 11:13:38 ÖÖ org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch"
   },
   {
-    "seconds": 4.157,
+    "seconds": 7.312,
     "line": "WARNING: Unable to find CDP implementation matching 158"
   },
   {
-    "seconds": 4.157,
-    "line": "Ara 30, 2026 5:55:38 ÖS org.openqa.selenium.chromium.ChromiumDriver lambda$new$4"
+    "seconds": 7.312,
+    "line": "Ara 31, 2026 11:13:38 ÖÖ org.openqa.selenium.chromium.ChromiumDriver lambda$new$4"
   },
   {
-    "seconds": 4.157,
+    "seconds": 7.312,
     "line": "WARNING: Unable to find version of CDP to use for 158.0.8127.37. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.33.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's."
   },
   {
-    "seconds": 5.809,
-    "line": "Ara 30, 2026 5:55:40 ÖS org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch"
+    "seconds": 8.874,
+    "line": "DEMO-RECORDING failedDemoPaymentCanBeRetriedAndIssuesTicketOnSuccess: 34 actual Chrome frames"
   },
   {
-    "seconds": 5.809,
+    "seconds": 10.494,
+    "line": "Ara 31, 2026 11:13:41 ÖÖ org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch"
+  },
+  {
+    "seconds": 10.494,
     "line": "WARNING: Unable to find CDP implementation matching 158"
   },
   {
-    "seconds": 5.809,
-    "line": "Ara 30, 2026 5:55:40 ÖS org.openqa.selenium.chromium.ChromiumDriver lambda$new$4"
+    "seconds": 10.494,
+    "line": "Ara 31, 2026 11:13:41 ÖÖ org.openqa.selenium.chromium.ChromiumDriver lambda$new$4"
   },
   {
-    "seconds": 5.809,
+    "seconds": 10.494,
     "line": "WARNING: Unable to find version of CDP to use for 158.0.8127.37. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.33.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's."
   },
   {
-    "seconds": 7.7,
-    "line": "Ara 30, 2026 5:55:42 ÖS org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch"
+    "seconds": 11.524,
+    "line": "DEMO-RECORDING bookingValidAndInvalidCustomerInput: 21 actual Chrome frames"
   },
   {
-    "seconds": 7.7,
+    "seconds": 12.35,
+    "line": "Ara 31, 2026 11:13:43 ÖÖ org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch"
+  },
+  {
+    "seconds": 12.35,
     "line": "WARNING: Unable to find CDP implementation matching 158"
   },
   {
-    "seconds": 7.7,
-    "line": "Ara 30, 2026 5:55:42 ÖS org.openqa.selenium.chromium.ChromiumDriver lambda$new$4"
+    "seconds": 12.35,
+    "line": "Ara 31, 2026 11:13:43 ÖÖ org.openqa.selenium.chromium.ChromiumDriver lambda$new$4"
   },
   {
-    "seconds": 7.7,
+    "seconds": 12.35,
     "line": "WARNING: Unable to find version of CDP to use for 158.0.8127.37. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.33.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's."
   },
   {
-    "seconds": 9.679,
-    "line": "Ara 30, 2026 5:55:44 ÖS org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch"
+    "seconds": 13.279,
+    "line": "DEMO-RECORDING expiredHoldReleasesSeatAndRejectsCheckout: 21 actual Chrome frames"
   },
   {
-    "seconds": 9.682,
+    "seconds": 13.91,
+    "line": "Ara 31, 2026 11:13:44 ÖÖ org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch"
+  },
+  {
+    "seconds": 13.91,
     "line": "WARNING: Unable to find CDP implementation matching 158"
   },
   {
-    "seconds": 9.683,
-    "line": "Ara 30, 2026 5:55:44 ÖS org.openqa.selenium.chromium.ChromiumDriver lambda$new$4"
+    "seconds": 13.91,
+    "line": "Ara 31, 2026 11:13:44 ÖÖ org.openqa.selenium.chromium.ChromiumDriver lambda$new$4"
   },
   {
-    "seconds": 9.683,
+    "seconds": 13.911,
     "line": "WARNING: Unable to find version of CDP to use for 158.0.8127.37. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.33.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's."
   },
   {
-    "seconds": 11.024,
-    "line": "Ara 30, 2026 5:55:45 ÖS org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch"
+    "seconds": 14.637,
+    "line": "DEMO-RECORDING customerNameCannotExecuteMarkupInTheBrowser: 23 actual Chrome frames"
   },
   {
-    "seconds": 11.027,
+    "seconds": 15.357,
+    "line": "Ara 31, 2026 11:13:46 ÖÖ org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch"
+  },
+  {
+    "seconds": 15.358,
     "line": "WARNING: Unable to find CDP implementation matching 158"
   },
   {
-    "seconds": 11.027,
-    "line": "Ara 30, 2026 5:55:45 ÖS org.openqa.selenium.chromium.ChromiumDriver lambda$new$4"
+    "seconds": 15.358,
+    "line": "Ara 31, 2026 11:13:46 ÖÖ org.openqa.selenium.chromium.ChromiumDriver lambda$new$4"
   },
   {
-    "seconds": 11.027,
+    "seconds": 15.358,
     "line": "WARNING: Unable to find version of CDP to use for 158.0.8127.37. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.33.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's."
   },
   {
-    "seconds": 11.224,
-    "line": "[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.520 s -- in edu.adu.cse305.theater.SeleniumSystemTest"
+    "seconds": 15.546,
+    "line": "DEMO-RECORDING catalogShowtimesAndSeatMapHavePositiveAndNegativePaths: 5 actual Chrome frames"
   },
   {
-    "seconds": 11.226,
+    "seconds": 15.564,
+    "line": "[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.22 s -- in edu.adu.cse305.theater.SeleniumSystemTest"
+  },
+  {
+    "seconds": 15.566,
     "line": "[INFO] Running edu.adu.cse305.theater.PaymentServiceTest"
   },
   {
-    "seconds": 11.231,
+    "seconds": 15.566,
     "line": "Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3"
   },
   {
-    "seconds": 11.456,
+    "seconds": 15.814,
     "line": "OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended"
   },
   {
-    "seconds": 11.544,
+    "seconds": 15.87,
     "line": "WARNING: A Java agent has been loaded dynamically (/Users/mustafasenoglu/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.5/byte-buddy-agent-1.17.5.jar)"
   },
   {
-    "seconds": 11.544,
+    "seconds": 15.87,
     "line": "WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning"
   },
   {
-    "seconds": 11.544,
+    "seconds": 15.87,
     "line": "WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information"
   },
   {
-    "seconds": 11.544,
+    "seconds": 15.87,
     "line": "WARNING: Dynamic loading of agents will be disallowed by default in a future release"
   },
   {
-    "seconds": 11.636,
-    "line": "[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.428 s -- in edu.adu.cse305.theater.PaymentServiceTest"
+    "seconds": 16.068,
+    "line": "[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.510 s -- in edu.adu.cse305.theater.PaymentServiceTest"
   },
   {
-    "seconds": 11.636,
+    "seconds": 16.068,
     "line": "[INFO] Running edu.adu.cse305.theater.NonFunctionalTest"
   },
   {
-    "seconds": 11.66,
-    "line": "NFR-PERF p95=1 ms / 30 local requests"
+    "seconds": 16.104,
+    "line": "NFR-PERF p95=2 ms / 30 local requests"
   },
   {
-    "seconds": 11.664,
-    "line": "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in edu.adu.cse305.theater.NonFunctionalTest"
+    "seconds": 16.109,
+    "line": "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in edu.adu.cse305.theater.NonFunctionalTest"
   },
   {
-    "seconds": 11.664,
+    "seconds": 16.109,
     "line": "[INFO] Running edu.adu.cse305.theater.ConcurrentBookingTest"
   },
   {
-    "seconds": 11.679,
-    "line": "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in edu.adu.cse305.theater.ConcurrentBookingTest"
+    "seconds": 16.132,
+    "line": "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in edu.adu.cse305.theater.ConcurrentBookingTest"
   },
   {
-    "seconds": 11.679,
+    "seconds": 16.133,
     "line": "[INFO] Running edu.adu.cse305.theater.BookingRulesTest"
   },
   {
-    "seconds": 11.69,
-    "line": "[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in edu.adu.cse305.theater.BookingRulesTest"
+    "seconds": 16.138,
+    "line": "[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in edu.adu.cse305.theater.BookingRulesTest"
   },
   {
-    "seconds": 12.022,
+    "seconds": 16.455,
     "line": "[INFO] "
   },
   {
-    "seconds": 12.023,
+    "seconds": 16.455,
     "line": "[INFO] Results:"
   },
   {
-    "seconds": 12.023,
+    "seconds": 16.455,
     "line": "[INFO] "
   },
   {
-    "seconds": 12.023,
+    "seconds": 16.455,
     "line": "[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0"
   },
   {
-    "seconds": 12.023,
+    "seconds": 16.455,
     "line": "[INFO] "
   },
   {
-    "seconds": 12.028,
+    "seconds": 16.459,
+    "line": "[INFO] "
+  },
+  {
+    "seconds": 16.459,
+    "line": "[INFO] --- jar:3.4.1:jar (default-jar) @ movie-theater ---"
+  },
+  {
+    "seconds": 16.698,
+    "line": "[INFO] Building jar: /Users/mustafasenoglu/Documents/ChatGPT/yazilimmüh-sprint3/target/movie-theater-1.0.0-SNAPSHOT.jar"
+  },
+  {
+    "seconds": 16.722,
+    "line": "[INFO] "
+  },
+  {
+    "seconds": 16.722,
+    "line": "[INFO] --- shade:3.6.0:shade (default) @ movie-theater ---"
+  },
+  {
+    "seconds": 16.774,
+    "line": "[INFO] Including org.xerial:sqlite-jdbc:jar:3.50.3.0 in the shaded jar."
+  },
+  {
+    "seconds": 16.774,
+    "line": "[INFO] Including com.fasterxml.jackson.core:jackson-databind:jar:2.19.0 in the shaded jar."
+  },
+  {
+    "seconds": 16.774,
+    "line": "[INFO] Including com.fasterxml.jackson.core:jackson-annotations:jar:2.19.0 in the shaded jar."
+  },
+  {
+    "seconds": 16.774,
+    "line": "[INFO] Including com.fasterxml.jackson.core:jackson-core:jar:2.19.0 in the shaded jar."
+  },
+  {
+    "seconds": 18.112,
+    "line": "[WARNING] Discovered module-info.class. Shading will break its strong encapsulation."
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING] jackson-annotations-2.19.0.jar, jackson-core-2.19.0.jar, jackson-databind-2.19.0.jar, movie-theater-1.0.0-SNAPSHOT.jar, sqlite-jdbc-3.50.3.0.jar define 1 overlapping resource: "
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING]   - META-INF/MANIFEST.MF"
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING] jackson-core-2.19.0.jar, jackson-databind-2.19.0.jar, sqlite-jdbc-3.50.3.0.jar define 1 overlapping classes: "
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING]   - META-INF.versions.9.module-info"
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING] jackson-annotations-2.19.0.jar, jackson-core-2.19.0.jar, jackson-databind-2.19.0.jar define 2 overlapping resources: "
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING]   - META-INF/LICENSE"
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING]   - META-INF/NOTICE"
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING] maven-shade-plugin has detected that some files are"
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING] present in two or more JARs. When this happens, only one"
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING] single version of the file is copied to the uber jar."
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING] Usually this is not harmful and you can skip these warnings,"
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING] otherwise try to manually exclude artifacts based on"
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING] mvn dependency:tree -Ddetail=true and the above output."
+  },
+  {
+    "seconds": 18.153,
+    "line": "[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/"
+  },
+  {
+    "seconds": 18.154,
+    "line": "[INFO] Replacing /Users/mustafasenoglu/Documents/ChatGPT/yazilimmüh-sprint3/target/movie-theater-1.0.jar with /Users/mustafasenoglu/Documents/ChatGPT/yazilimmüh-sprint3/target/movie-theater-1.0.0-SNAPSHOT-shaded.jar"
+  },
+  {
+    "seconds": 18.155,
     "line": "[INFO] ------------------------------------------------------------------------"
   },
   {
-    "seconds": 12.028,
+    "seconds": 18.155,
     "line": "[INFO] BUILD SUCCESS"
   },
   {
-    "seconds": 12.028,
+    "seconds": 18.155,
     "line": "[INFO] ------------------------------------------------------------------------"
   },
   {
-    "seconds": 12.03,
-    "line": "[INFO] Total time:  11.018 s"
+    "seconds": 18.16,
+    "line": "[INFO] Total time:  16.545 s"
   },
   {
-    "seconds": 12.03,
-    "line": "[INFO] Finished at: 2026-12-30T17:55:46+03:00"
+    "seconds": 18.16,
+    "line": "[INFO] Finished at: 2026-12-31T11:13:49+03:00"
   },
   {
-    "seconds": 12.03,
+    "seconds": 18.16,
     "line": "[INFO] ------------------------------------------------------------------------"
   }
 ]
